@@ -1,9 +1,9 @@
 ---
 name: v3-create-crud
-description: 创建增删改查（CRUD）页面，基于 Element Plus 组件库，包含表格、搜索、分页、新增/编辑弹窗、删除确认等功能。当用户提到以下任何场景时都应触发：创建管理页面、创建列表页、创建表格页。即使用户没有明确说 CRUD，只要意图是创建带表格和表单操作的后台页面就应该使用此 Skill。使用时需提供模块名称和字段信息。
+description: 创建增删改查（CRUD）页面，基于 Ant Design Vue 组件库，包含表格、搜索、分页、新增/编辑弹窗、删除确认等功能。当用户提到以下任何场景时都应触发：创建管理页面、创建列表页、创建表格页。即使用户没有明确说 CRUD，只要意图是创建带表格和表单操作的后台页面就应该使用此 Skill。使用时需提供模块名称和字段信息。
 metadata:
   author: Glittering Ma & pany
-  version: "2026.06.13"
+  version: "2026.12.10"
 ---
 
 # 创建 CRUD 页面
@@ -38,11 +38,11 @@ metadata:
 
 生成代码时需要做出的判断（不要机械套用，根据具体场景决定）：
 
-**弹窗宽度** — 默认用 `30%`，有复杂布局用 `50%` 或更大的比例。
+**弹窗宽度** — 默认用 `width="520"`，有复杂布局用 `width="720"` 或更大的像素值。
 
 **工具栏按钮** — 按需组合，不必全部包含：
 - "新增" 几乎总是需要的
-- "批量删除" 仅在有批量操作需求时添加（对应表格 selection 列）
+- "批量删除" 仅在有批量操作需求时添加（对应表格 row-selection）
 - "下载/导出" 仅在有导出需求时添加
 - "刷新当前页" 推荐保留，方便调试和手动刷新
 
@@ -64,30 +64,31 @@ metadata:
 
 ### 1. 搜索区域
 
-- `el-card`：`v-loading="loading"` + `shadow="never"` + `class="search-wrapper"`
-- 内含 `el-form`：`ref="searchFormRef"` + `:inline="true"` + `:model="searchData"`
-- 每个搜索字段设置 `prop`（`resetFields` 依赖它）和 `label`
-- 末尾放查询按钮（`:icon="Search"` + `type="primary"`）和重置按钮（`:icon="Refresh"`）
+- `a-card`：`:bordered="false"` + `class="search-wrapper"`
+- 内含 `a-form`：`ref="searchFormRef"` + `layout="inline"` + `:model="searchData"`
+- 每个搜索字段设置 `name`（`resetFields` 依赖它）和 `label`
+- 末尾放查询按钮（`type="primary"` + `SearchOutlined` 图标）和重置按钮（`ReloadOutlined` 图标）
 
 ### 2. 表格区域
 
-- `el-card`：`v-loading="loading"` + `shadow="never"`
+- `a-card`：`:bordered="false"`
 - 工具栏（`div.toolbar-wrapper`）分左右两侧：
   - 左侧：文字按钮（新增、批量删除等）
-  - 右侧：圆形图标按钮 + `el-tooltip`（下载、刷新当前页等）
-- 表格（`div.table-wrapper` > `el-table :data="tableData"`）：
-  - 需要批量操作时加 `type="selection"` 首列
-  - 数据列：`prop` + `label` + `align="center"`
-  - 操作列：`fixed="right"` + 适当 `width` + `align="center"`，内含修改/删除按钮（`text bg size="small"`）
-  - 操作列按钮将 `scope.row` 传给强类型 handler 时，使用 `scope.row as XxxData` 明确行类型，避免 Element Plus 默认 `DefaultRow` 导致 `vue-tsc` 报错，不要使用 `as any`
-- 分页（`div.pager-wrapper` > `el-pagination`）
+  - 右侧：图标按钮 + `a-tooltip`（下载、刷新当前页等）
+- 表格（`div.table-wrapper` > `a-table`）：
+  - 基础属性：`:columns="columns"` + `:data-source="tableData"` + `:loading="loading"` + `:pagination="false"` + `row-key="id"`
+  - 需要批量操作时加 `:row-selection`
+  - 数据列：`{ title, dataIndex, align: "center" }`
+  - 操作列：`{ title: "操作", key: "action", fixed: "right", width: 150, align: "center" }`，通过 `#bodyCell` 插槽放修改/删除按钮（`type="link" size="small"`）
+  - 操作列按钮将 `record` 传给强类型 handler 时，使用 `record as XxxData` 明确行类型，不要使用 `as any`
+- 分页（`div.pager-wrapper` > `a-pagination`）
 
 ### 3. 弹窗
 
-- `el-dialog`：`v-model="dialogVisible"` + 通过 `formData.id === undefined` 判断新增/修改标题 + `@closed="resetForm"`
-- 使用 `@closed` 而非 `@close`（确保关闭动画结束后再重置，避免用户看到表单内容闪烁）
-- 表单：`ref="formRef"` + `:model="formData"` + `:rules="formRules"` + `label-width="auto"`
-- footer：取消按钮 + 确认按钮（`type="primary"` + `:loading="loading"`）
+- `a-modal`：`v-model:open="dialogVisible"` + 通过 `formData.id === undefined` 判断新增/修改标题 + `@afterClose="resetForm"`
+- 使用 `@afterClose` 而非 `@cancel`（确保关闭动画结束后再重置，避免用户看到表单内容闪烁）
+- 表单：`ref="formRef"` + `:model="formData"` + `:rules="formRules"` + `:label-col="{ style: { width: '90px' } }"`
+- footer 插槽：取消按钮 + 确认按钮（`type="primary"` + `:loading="loading"`）
 
 ## 代码组织规范
 
@@ -105,22 +106,25 @@ const DEFAULT_FORM_DATA: CreateOrUpdateXxxRequestData = {
   // ... 所有表单字段的初始值
 }
 const dialogVisible = ref<boolean>(false)
-const formRef = useTemplateRef("formRef")
+const formRef = useTemplateRef<FormInstance>("formRef")
 const formData = ref<CreateOrUpdateXxxRequestData>(cloneDeep(DEFAULT_FORM_DATA))
-const formRules: FormRules<CreateOrUpdateXxxRequestData> = { /* 验证规则 */ }
+const formRules: Record<string, Rule[]> = { /* 验证规则 */ }
 
-function handleCreateOrUpdate() {
-  formRef.value?.validate((valid) => {
-    if (!valid) { ElMessage.error("表单校验不通过"); return }
-    loading.value = true
-    const api = formData.value.id === undefined ? createXxxApi : updateXxxApi
-    api(formData.value).then(() => {
-      ElMessage.success("操作成功")
-      dialogVisible.value = false
-    }).finally(() => {
-      loading.value = false
-      getTableData()
-    })
+async function handleCreateOrUpdate() {
+  try {
+    await formRef.value?.validate()
+  } catch {
+    message.error("表单校验不通过")
+    return
+  }
+  loading.value = true
+  const api = formData.value.id === undefined ? createXxxApi : updateXxxApi
+  api(formData.value).then(() => {
+    message.success("操作成功")
+    dialogVisible.value = false
+  }).finally(() => {
+    loading.value = false
+    getTableData()
   })
 }
 
@@ -132,22 +136,27 @@ function resetForm() {
 
 **为什么新增和编辑共用一个弹窗**：减少重复代码，通过 `id` 是否存在区分状态，共享验证规则和提交逻辑。
 
+**注意**：Ant Design Vue 的 `validate()` 返回 Promise，校验失败时 reject（没有回调里的 `valid` 参数），因此用 `try/catch` 处理校验失败。
+
 ### 删（Delete）
 
 ```ts
 function handleDelete(row: XxxData) {
-  ElMessageBox.confirm(`正在删除${模块中文名}：${row.辨识字段}，确认删除？`, "提示", {
-    confirmButtonText: "确定",
-    cancelButtonText: "取消",
-    type: "warning"
-  }).then(() => {
-    loading.value = true
-    deleteXxxApi(row.id).then(() => {
-      ElMessage.success("删除成功")
-    }).finally(() => {
-      loading.value = false
-      getTableData()
-    })
+  Modal.confirm({
+    title: "提示",
+    content: `正在删除${模块中文名}：${row.辨识字段}，确认删除？`,
+    okText: "确定",
+    cancelText: "取消",
+    onOk: () => {
+      loading.value = true
+      // 返回 Promise，弹窗的确定按钮会自动进入 loading 状态直到 resolve
+      return deleteXxxApi(row.id).then(() => {
+        message.success("删除成功")
+      }).finally(() => {
+        loading.value = false
+        getTableData()
+      })
+    }
   })
 }
 ```
@@ -167,7 +176,7 @@ function handleUpdate(row: XxxData) {
 
 ```ts
 const tableData = ref<XxxData[]>([])
-const searchFormRef = useTemplateRef("searchFormRef")
+const searchFormRef = useTemplateRef<FormInstance>("searchFormRef")
 const searchData = reactive({ /* 搜索字段，初始值为空字符串 */ })
 
 function getTableData() {
@@ -214,39 +223,55 @@ const { paginationData, resetCurrentPage, watchPagination } = usePagination({
 })
 ```
 
-`paginationData` 是 `reactive` 对象，包含：`total`、`currentPage`、`pageSizes`、`pageSize`、`layout`。模板中使用 `v-model` 双向绑定页码和每页条数：
+`paginationData` 是 `reactive` 对象，包含：`total`、`currentPage`、`pageSizes`、`pageSize`。Ant Design Vue 的分页组件没有 `layout` 概念，功能通过布尔属性组合。模板中使用 `v-model` 双向绑定页码和每页条数：
+
+```ts
+// a-pagination 的 page-size-options 需要 string[]，提前转换一次
+const pageSizeOptions = computed(() => paginationData.pageSizes.map(String))
+```
 
 ```html
-<el-pagination
-  v-model:current-page="paginationData.currentPage"
+<a-pagination
+  v-model:current="paginationData.currentPage"
   v-model:page-size="paginationData.pageSize"
-  :page-sizes="paginationData.pageSizes"
+  :page-size-options="pageSizeOptions"
   :total="paginationData.total"
-  :layout="paginationData.layout"
-  background
+  :show-total="(total: number) => `共 ${total} 条`"
+  show-size-changer
+  show-quick-jumper
 />
 ```
 
 ## 表格列的自定义渲染
 
-对于需要视觉区分的字段（状态、角色、类型等），使用 `el-tag` 渲染。思路是：突出重要/异常值，其余用温和颜色兜底。
+列配置使用 `TableColumnsType`，自定义渲染统一走 `#bodyCell` 插槽，通过 `column.key` 分支。对于需要视觉区分的字段（状态、角色、类型等），使用 `a-tag` 渲染。思路是：突出重要/异常值，其余用温和颜色兜底。
+
+```ts
+const columns: TableColumnsType<XxxData> = [
+  { title: "状态", dataIndex: "status", key: "status", align: "center" },
+  { title: "角色", dataIndex: "roles", key: "roles", align: "center" },
+  { title: "操作", key: "action", align: "center", fixed: "right", width: 150 }
+]
+```
 
 ```html
-<!-- boolean：二元对立，可以用 success / danger 对比 -->
-<el-table-column prop="status" label="状态" align="center">
-  <template #default="scope">
-    <el-tag v-if="scope.row.status" type="success" effect="plain" disable-transitions>启用</el-tag>
-    <el-tag v-else type="danger" effect="plain" disable-transitions>禁用</el-tag>
+<a-table :columns="columns" :data-source="tableData" :loading="loading" :pagination="false" row-key="id">
+  <template #bodyCell="{ column, record }">
+    <!-- boolean：二元对立，可以用 success / error 对比 -->
+    <template v-if="column.key === 'status'">
+      <a-tag :color="record.status ? 'success' : 'error'">{{ record.status ? "启用" : "禁用" }}</a-tag>
+    </template>
+    <!-- enum：值高亮 -->
+    <template v-else-if="column.key === 'roles'">
+      <a-tag :color="record.roles === 'admin' ? 'processing' : 'warning'">{{ record.roles }}</a-tag>
+    </template>
+    <!-- 操作列 -->
+    <template v-else-if="column.key === 'action'">
+      <a-button type="link" size="small" @click="handleUpdate(record as XxxData)">修改</a-button>
+      <a-button type="link" size="small" danger @click="handleDelete(record as XxxData)">删除</a-button>
+    </template>
   </template>
-</el-table-column>
-
-<!-- enum：值高亮 -->
-<el-table-column prop="roles" label="角色" align="center">
-  <template #default="scope">
-    <el-tag v-if="scope.row.roles === 'admin'" type="primary" effect="plain" disable-transitions>admin</el-tag>
-    <el-tag v-else type="warning" effect="plain" disable-transitions>{{ scope.row.roles }}</el-tag>
-  </template>
-</el-table-column>
+</a-table>
 ```
 
 当 enum 值需要明确区分时，逐个用 `v-if / v-else-if` 列出，最后用 `v-else` 兜底。
@@ -257,16 +282,18 @@ const { paginationData, resetCurrentPage, watchPagination } = usePagination({
 
 | 字段类型 | 组件 | 备注 |
 |---------|------|------|
-| string（短文本）| `el-input` | |
-| string（长文本）| `el-input type="textarea"` | 描述、备注等 |
-| string（密码）| `el-input type="password"` | |
-| number | `el-input-number` | `:min` / `:max` 根据业务约束设定 |
-| boolean | `el-switch` | |
-| enum | `el-select` + `el-option` | 搜索区域加 `clearable` |
-| date | `el-date-picker type="date" value-format="YYYY-MM-DD"` | |
-| datetime | `el-date-picker type="datetime" value-format="YYYY-MM-DD HH:mm:ss"` | |
+| string（短文本）| `a-input` | `v-model:value` |
+| string（长文本）| `a-textarea` | 描述、备注等 |
+| string（密码）| `a-input-password` | |
+| number | `a-input-number` | `:min` / `:max` 根据业务约束设定 |
+| boolean | `a-switch` | 用 `v-model:checked` 绑定 |
+| enum | `a-select` + `a-select-option` | 搜索区域加 `allow-clear` |
+| date | `a-date-picker value-format="YYYY-MM-DD"` | |
+| datetime | `a-date-picker show-time value-format="YYYY-MM-DD HH:mm:ss"` | |
 
 验证规则的 `trigger`：输入型组件（input、textarea）用 `"blur"`，选择型组件（select、date-picker、switch）用 `"change"`。
+
+**注意**：Ant Design Vue 表单项用 `name` 指定字段（不是 `prop`），`v-model:value` 绑定值（不是 `v-model`）。
 
 ## 接口规范
 
@@ -299,7 +326,8 @@ const { paginationData, resetCurrentPage, watchPagination } = usePagination({
 ```ts
 // 类型导入
 import type { CreateOrUpdateXxxRequestData, XxxData } from "./apis/type"
-import type { FormRules } from "element-plus"
+import type { FormInstance, TableColumnsType } from "ant-design-vue"
+import type { Rule } from "ant-design-vue/es/form"
 
 // API 导入
 import { createXxxApi, deleteXxxApi, getXxxApi, updateXxxApi } from "./apis"
@@ -307,14 +335,17 @@ import { createXxxApi, deleteXxxApi, getXxxApi, updateXxxApi } from "./apis"
 // Composable 导入
 import { usePagination } from "@@/composables/usePagination"
 
+// 命令式 API（Ant Design Vue 组件按需自动导入，但 message / Modal 需要手动导入）
+import { message, Modal } from "ant-design-vue"
+
 // 图标导入（按需，只导入实际使用的）
-import { CirclePlus, Delete, Download, Refresh, RefreshRight, Search } from "@element-plus/icons-vue"
+import { DeleteOutlined, DownloadOutlined, PlusOutlined, ReloadOutlined, SearchOutlined, SyncOutlined } from "@ant-design/icons-vue"
 
 // 工具导入
 import { cloneDeep } from "lodash-es"
 ```
 
-以下为自动导入，无需手动引入：`ElMessage`、`ElMessageBox`、`ref`、`reactive`、`useTemplateRef`。
+以下为自动导入，无需手动引入：`ref`、`reactive`、`computed`、`useTemplateRef`，以及模板中的 `a-xxx` 组件。
 
 ## 样式规范
 
@@ -323,7 +354,7 @@ import { cloneDeep } from "lodash-es"
 ```scss
 .search-wrapper {
   margin-bottom: 20px;
-  :deep(.el-card__body) {
+  :deep(.ant-card-body) {
     padding-bottom: 2px;
   }
 }

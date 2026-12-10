@@ -40,14 +40,12 @@ const { loading, options, value } = useFetchSelect({
 })
 ```
 
-在模板中配合 Element Plus 使用：
+在模板中配合 Ant Design Vue 使用：
 
 ```vue
-<el-card v-loading="loading">
-  <el-select v-model="value" filterable>
-    <el-option v-for="item in options" v-bind="item" :key="item.value" placeholder="请选择" />
-  </el-select>
-</el-card>
+<a-spin :spinning="loading">
+  <a-select v-model:value="value" :options="options" show-search allow-clear placeholder="请选择" />
+</a-spin>
 ```
 
 接口返回的数据格式：
@@ -70,11 +68,11 @@ import { useFullscreenLoading } from "@@/composables/useFullscreenLoading"
 // 方式一：行内调用（推荐简单场景）
 const res = await useFullscreenLoading(getSuccessApi)([1, 2, 3])
 
-// 方式二：自定义 Loading 配置
+// 方式二：自定义 Loading 配置（支持 text / lock）
 try {
-  await useFullscreenLoading(getErrorApi, { text: "删除中...", background: "#F56C6C20" })()
+  await useFullscreenLoading(getErrorApi, { text: "删除中..." })()
 } catch (error) {
-  ElMessage.error((error as Error).message)
+  message.error((error as Error).message)
 }
 
 // 方式三：先赋值再调用（适合多次复用）
@@ -84,7 +82,7 @@ await submitWithLoading(formData)
 
 ## 分页 `usePagination`
 
-封装分页状态与操作，适配 Element Plus 的 `el-pagination` 组件。
+封装分页状态与操作，适配 Ant Design Vue 的 `a-pagination` 组件。
 
 ```ts
 import { usePagination } from "@@/composables/usePagination"
@@ -110,13 +108,13 @@ function handleSearch() {
 在模板中使用：
 
 ```html
-<el-pagination
-  v-model:current-page="paginationData.currentPage"
+<a-pagination
+  v-model:current="paginationData.currentPage"
   v-model:page-size="paginationData.pageSize"
-  :page-sizes="paginationData.pageSizes"
+  :page-size-options="paginationData.pageSizes.map(String)"
   :total="paginationData.total"
-  :layout="paginationData.layout"
-  background
+  show-size-changer
+  show-quick-jumper
 />
 ```
 
@@ -130,7 +128,6 @@ function handleSearch() {
 | `currentPage` | `1` |
 | `pageSizes` | `[10, 20, 50]` |
 | `pageSize` | `10` |
-| `layout` | `"total, sizes, prev, pager, next, jumper"` |
 
 ## 路由监听 `useRouteListener`
 

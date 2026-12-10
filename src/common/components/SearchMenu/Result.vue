@@ -33,7 +33,7 @@ function handleMouseenter(item: RouteRecordRaw) {
 
 /** 计算滚动可视区高度 */
 function getScrollbarHeight() {
-  // el-scrollbar max-height="40vh"
+  // 结果列表最大高度 40vh
   scrollbarHeight.value = Number((window.innerHeight * 0.4).toFixed(1))
 }
 
@@ -76,7 +76,7 @@ defineExpose({ getScrollTop })
       @mouseenter="handleMouseenter(item)"
     >
       <SvgIcon v-if="item.meta?.svgIcon" :name="item.meta.svgIcon" class="svg-icon" />
-      <component v-else-if="item.meta?.elIcon" :is="item.meta.elIcon" class="el-icon" />
+      <component v-else-if="item.meta?.antIcon" :is="item.meta.antIcon" class="ant-icon" />
       <span class="result-item-title">
         {{ item.meta?.title }}
       </span>
@@ -101,7 +101,7 @@ defineExpose({ getScrollTop })
     min-width: 1em;
     font-size: 18px;
   }
-  .el-icon {
+  .ant-icon {
     width: 1em;
     font-size: 18px;
   }

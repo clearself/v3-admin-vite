@@ -12,9 +12,9 @@ function handleOpen() {
 
 <template>
   <div>
-    <el-tooltip effect="dark" content="搜索菜单" placement="bottom">
+    <a-tooltip title="搜索菜单" placement="bottom">
       <SvgIcon name="search" @click="handleOpen" class="svg-icon" />
-    </el-tooltip>
+    </a-tooltip>
     <Modal v-model="visible" />
   </div>
 </template>

@@ -12,7 +12,7 @@
 
 ## Introduction <a href="https://juejin.cn/post/7660780385584316454"><img src="https://img.shields.io/badge/AI-Coding-black" alt="AI Coding"></a>
 
-V3 Admin Vite is an AI-friendly admin dashboard template built on mainstream technologies such as Vue3, Vite, TypeScript, and Element Plus, offering an excellent "Vibe Coding" experience!
+V3 Admin Vite is an AI-friendly admin dashboard template built on mainstream technologies such as Vue3, Vite, TypeScript, and Ant Design Vue, offering an excellent "Vibe Coding" experience!
 
 _Supports mainstream AI coding tools such as Claude Code, CodeX, Cursor, Trae, and Antigravity_
 
@@ -199,7 +199,7 @@ npx skills experimental_install
 
 **Vue3**: Vue3 + script setup with the latest Vue3 Composition API
 
-**Element Plus**: The Vue3 version of Element UI
+**Ant Design Vue**: An enterprise-class UI design language and Vue3 UI library
 
 **Pinia**: The legendary Vuex5
 
@@ -211,7 +211,7 @@ npx skills experimental_install
 
 **pnpm**: A faster, disk-space-saving package manager
 
-**Scss**: Consistent with Element Plus
+**Scss**: Consistent with Ant Design Vue
 
 **CSS Variables**: Primarily controls layout and color in the project
 

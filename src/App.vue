@@ -2,13 +2,25 @@
 import { useGreyAndColorWeakness } from "@@/composables/useGreyAndColorWeakness"
 import { usePany } from "@@/composables/usePany"
 import { useTheme } from "@@/composables/useTheme"
-import zhCn from "element-plus/es/locale/lang/zh-cn" // Element Plus 中文包
+import { theme as antdTheme } from "ant-design-vue"
+import zhCn from "ant-design-vue/es/locale/zh_CN" // Ant Design Vue 中文包
 
-const { initTheme } = useTheme()
+const { initTheme, activeThemeName } = useTheme()
 
 const { initGreyAndColorWeakness } = useGreyAndColorWeakness()
 
 const { initStarNotification, initStoreNotification, initMobileNotification } = usePany()
+
+/** Ant Design Vue 主题配置，跟随项目主题模式切换 */
+const themeConfig = computed(() => {
+  const isDark = activeThemeName.value !== "normal"
+  return {
+    algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+    token: {
+      colorPrimary: activeThemeName.value === "dark-blue" ? "#00bb99" : "#409eff"
+    }
+  }
+})
 
 // 初始化主题
 initTheme()
@@ -26,7 +38,7 @@ initMobileNotification()
 </script>
 
 <template>
-  <el-config-provider :locale="zhCn">
+  <a-config-provider :locale="zhCn" :theme="themeConfig">
     <router-view />
-  </el-config-provider>
+  </a-config-provider>
 </template>

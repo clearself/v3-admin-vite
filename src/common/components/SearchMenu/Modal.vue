@@ -2,10 +2,17 @@
 import type { RouteRecordNameGeneric, RouteRecordRaw } from "vue-router"
 import { useDevice } from "@@/composables/useDevice"
 import { isExternal } from "@@/utils/validate"
+import { message } from "ant-design-vue"
 import { cloneDeep, debounce } from "lodash-es"
 import { usePermissionStore } from "@/pinia/stores/permission"
 import Footer from "./Footer.vue"
 import Result from "./Result.vue"
+
+/** 输入框实例 */
+interface InputInstance {
+  focus: () => void
+  blur: () => void
+}
 
 /** 控制 modal 显隐 */
 const modelValue = defineModel<boolean>({ required: true })
@@ -14,9 +21,9 @@ const router = useRouter()
 
 const { isMobile } = useDevice()
 
-const inputRef = useTemplateRef("inputRef")
+const inputRef = useTemplateRef<InputInstance>("inputRef")
 
-const scrollbarRef = useTemplateRef("scrollbarRef")
+const scrollbarRef = useTemplateRef<HTMLDivElement>("scrollbarRef")
 
 const resultRef = useTemplateRef("resultRef")
 
@@ -66,10 +73,10 @@ function handleClose() {
 
 /** 根据下标位置进行滚动 */
 function scrollTo(index: number) {
-  if (!resultRef.value) return
-  const scrollTop = resultRef.value.getScrollTop(index)
-  // 手动控制 el-scrollbar 滚动条滚动，设置滚动条到顶部的距离
-  scrollbarRef.value?.setScrollTop(scrollTop)
+  if (!scrollbarRef.value) return
+  const scrollTop = resultRef.value?.getScrollTop(index) ?? 0
+  // 手动控制滚动条滚动，设置滚动条到顶部的距离
+  scrollbarRef.value.scrollTop = scrollTop
 }
 
 /** 键盘上键 */
@@ -129,11 +136,11 @@ function handleEnter() {
   const name = activeRouteName.value
   const path = result.value.find(item => item.name === name)?.path
   if (path && isExternal(path)) return window.open(path, "_blank", "noopener, noreferrer")
-  if (!name) return ElMessage.warning("无法通过搜索进入该菜单，请为对应的路由设置唯一的 Name")
+  if (!name) return message.warning("无法通过搜索进入该菜单，请为对应的路由设置唯一的 Name")
   try {
     router.push({ name })
   } catch {
-    return ElMessage.warning("该菜单有必填的动态参数，无法通过搜索进入")
+    return message.warning("该菜单有必填的动态参数，无法通过搜索进入")
   }
   handleClose()
 }
@@ -142,45 +149,57 @@ function handleEnter() {
 function handleReleaseUpOrDown() {
   isPressUpOrDown.value = false
 }
+
+// 打开时聚焦输入框，关闭时失焦
+watch(modelValue, (value) => {
+  if (value) {
+    nextTick(() => inputRef.value?.focus())
+  } else {
+    inputRef.value?.blur()
+  }
+})
 </script>
 
 <template>
-  <el-dialog
-    v-model="modelValue"
-    :before-close="handleClose"
+  <a-modal
+    v-model:open="modelValue"
     :width="modalWidth"
-    top="5vh"
-    class="search-modal-private"
-    append-to-body
-    @opened="inputRef?.focus()"
-    @closed="inputRef?.blur()"
-    @keydown.up="handleUp"
-    @keydown.down="handleDown"
-    @keydown.enter="handleEnter"
-    @keyup.up.down="handleReleaseUpOrDown"
+    :closable="false"
+    :mask-closable="true"
+    :style="{ top: '5vh' }"
+    wrap-class-name="search-modal-private"
+    @cancel="handleClose"
   >
-    <el-input ref="inputRef" v-model="keyword" placeholder="搜索菜单" size="large" clearable @input="handleSearch">
-      <template #prefix>
-        <SvgIcon name="search" class="svg-icon" />
+    <div
+      class="search-modal-body"
+      @keydown.up="handleUp"
+      @keydown.down="handleDown"
+      @keydown.enter="handleEnter"
+      @keyup.up.down="handleReleaseUpOrDown"
+    >
+      <a-input ref="inputRef" v-model:value="keyword" placeholder="搜索菜单" size="large" allow-clear @input="handleSearch">
+        <template #prefix>
+          <SvgIcon name="search" class="svg-icon" />
+        </template>
+      </a-input>
+      <a-empty v-if="result.length === 0" description="暂无搜索结果" :image-style="{ height: '100px' }" />
+      <template v-else>
+        <p>搜索结果</p>
+        <div ref="scrollbarRef" class="search-result-scroll">
+          <Result
+            ref="resultRef"
+            v-model="activeRouteName"
+            :data="result"
+            :is-press-up-or-down="isPressUpOrDown"
+            @click="handleEnter"
+          />
+        </div>
       </template>
-    </el-input>
-    <el-empty v-if="result.length === 0" description="暂无搜索结果" :image-size="100" />
-    <template v-else>
-      <p>搜索结果</p>
-      <el-scrollbar ref="scrollbarRef" max-height="40vh" always>
-        <Result
-          ref="resultRef"
-          v-model="activeRouteName"
-          :data="result"
-          :is-press-up-or-down="isPressUpOrDown"
-          @click="handleEnter"
-        />
-      </el-scrollbar>
-    </template>
+    </div>
     <template #footer>
       <Footer :total="result.length" />
     </template>
-  </el-dialog>
+  </a-modal>
 </template>
 
 <style lang="scss">
@@ -188,12 +207,18 @@ function handleReleaseUpOrDown() {
   .svg-icon {
     font-size: 18px;
   }
-  .el-dialog__header {
+  .ant-modal-header {
     display: none;
   }
-  .el-dialog__footer {
+  .ant-modal-footer {
     border-top: 1px solid var(--el-border-color);
     padding-top: var(--el-dialog-padding-primary);
+  }
+  .search-modal-body {
+    .search-result-scroll {
+      max-height: 40vh;
+      overflow-y: auto;
+    }
   }
 }
 </style>

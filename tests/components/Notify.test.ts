@@ -17,7 +17,7 @@ describe("list", () => {
         data: []
       }
     })
-    expect(wrapper.find("el-empty-stub").exists()).toBe(true)
+    expect(wrapper.find("a-empty-stub").exists()).toBe(true)
   })
 
   it("list 长度不为 0", () => {
@@ -30,6 +30,6 @@ describe("list", () => {
         ]
       }
     })
-    expect(wrapper.find("el-empty-stub").exists()).toBe(false)
+    expect(wrapper.find("a-empty-stub").exists()).toBe(false)
   })
 })

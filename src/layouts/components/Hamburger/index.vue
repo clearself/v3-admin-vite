@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Expand, Fold } from "@element-plus/icons-vue"
+import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons-vue"
 
 interface Props {
   isActive?: boolean
@@ -18,15 +18,14 @@ function toggleClick() {
 
 <template>
   <div @click="toggleClick">
-    <el-icon :size="20" class="icon">
-      <Fold v-if="isActive" />
-      <Expand v-else />
-    </el-icon>
+    <MenuFoldOutlined v-if="isActive" class="icon" />
+    <MenuUnfoldOutlined v-else class="icon" />
   </div>
 </template>
 
 <style lang="scss" scoped>
 .icon {
   color: var(--v3-hamburger-text-color);
+  font-size: 20px;
 }
 </style>

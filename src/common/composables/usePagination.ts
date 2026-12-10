@@ -5,7 +5,6 @@ interface PaginationData {
   currentPage?: number
   pageSizes?: number[]
   pageSize?: number
-  layout?: string
 }
 
 interface UsePaginationOptions extends PaginationData {
@@ -17,8 +16,7 @@ const DEFAULT_PAGINATION_DATA = {
   currentPage: 1,
   pageSize: 10,
   pageSizes: [10, 20, 50],
-  total: 0,
-  layout: "total, sizes, prev, pager, next, jumper"
+  total: 0
 }
 
 /** 分页 Composable */

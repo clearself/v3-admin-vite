@@ -1,10 +1,10 @@
-import type * as ElementPlusIconsVue from "@element-plus/icons-vue"
+import type * as AntDesignIconsVue from "@ant-design/icons-vue"
 import type { SvgName } from "~virtual/svg-component"
 import "vue-router"
 
 export {}
 
-type ElementPlusIconsName = keyof typeof ElementPlusIconsVue
+type AntDesignIconsName = keyof typeof AntDesignIconsVue
 
 declare module "vue-router" {
   interface RouteMeta {
@@ -17,9 +17,9 @@ declare module "vue-router" {
      */
     svgIcon?: SvgName
     /**
-     * @description 设置该路由的图标，直接使用 Element Plus 的 Icon（与 svgIcon 同时设置时，svgIcon 将优先生效）
+     * @description 设置该路由的图标，直接使用 Ant Design Vue 的 Icon（与 svgIcon 同时设置时，svgIcon 将优先生效）
      */
-    elIcon?: ElementPlusIconsName
+    antIcon?: AntDesignIconsName
     /**
      * @description 默认 false，设置 true 的时候该路由不会在侧边栏出现
      */

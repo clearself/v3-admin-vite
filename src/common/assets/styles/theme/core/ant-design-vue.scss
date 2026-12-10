@@ -1,0 +1,27 @@
+// Ant Design Vue 相关
+
+// 侧边栏折叠时的子菜单弹出层
+.ant-menu-submenu-popup {
+  .ant-menu {
+    background-color: var(--el-bg-color);
+    .ant-menu-item,
+    .ant-menu-submenu-title {
+      background-color: var(--el-bg-color);
+      &.ant-menu-item-selected,
+      &:hover {
+        background-color: var(--el-bg-color-overlay);
+        color: #ffffff;
+      }
+    }
+    .ant-menu-submenu {
+      &.ant-menu-submenu-selected {
+        > .ant-menu-submenu-title {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+  .ant-menu-horizontal {
+    border: none;
+  }
+}

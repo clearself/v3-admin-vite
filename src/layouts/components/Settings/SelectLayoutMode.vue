@@ -7,34 +7,34 @@ const { isLeft, isTop, isLeftTop, setLayoutMode } = useLayoutMode()
 
 <template>
   <div class="select-layout-mode">
-    <el-tooltip content="左侧模式">
-      <el-container class="layout-mode left" :class="{ active: isLeft }" @click="setLayoutMode(LayoutModeEnum.Left)">
-        <el-aside />
-        <el-container>
-          <el-header />
-          <el-main />
-        </el-container>
-      </el-container>
-    </el-tooltip>
-    <el-tooltip content="顶部模式">
-      <el-container class="layout-mode top" :class="{ active: isTop }" @click="setLayoutMode(LayoutModeEnum.Top)">
-        <el-header />
-        <el-main />
-      </el-container>
-    </el-tooltip>
-    <el-tooltip content="混合模式">
-      <el-container
+    <a-tooltip title="左侧模式">
+      <a-layout class="layout-mode left" :class="{ active: isLeft }" @click="setLayoutMode(LayoutModeEnum.Left)">
+        <a-layout-sider />
+        <a-layout>
+          <a-layout-header />
+          <a-layout-content />
+        </a-layout>
+      </a-layout>
+    </a-tooltip>
+    <a-tooltip title="顶部模式">
+      <a-layout class="layout-mode top" :class="{ active: isTop }" @click="setLayoutMode(LayoutModeEnum.Top)">
+        <a-layout-header />
+        <a-layout-content />
+      </a-layout>
+    </a-tooltip>
+    <a-tooltip title="混合模式">
+      <a-layout
         class="layout-mode left-top"
         :class="{ active: isLeftTop }"
         @click="setLayoutMode(LayoutModeEnum.LeftTop)"
       >
-        <el-header />
-        <el-container>
-          <el-aside />
-          <el-main />
-        </el-container>
-      </el-container>
-    </el-tooltip>
+        <a-layout-header />
+        <a-layout>
+          <a-layout-sider />
+          <a-layout-content />
+        </a-layout>
+      </a-layout>
+    </a-tooltip>
   </div>
 </template>
 
@@ -46,57 +46,71 @@ const { isLeft, isTop, isLeftTop, setLayoutMode } = useLayoutMode()
 
 .layout-mode {
   width: 60px;
+  height: 48px;
   flex-grow: 0;
+  flex-shrink: 0;
   overflow: hidden;
   cursor: pointer;
   border-radius: 6px;
   border: 2px solid transparent;
+  background-color: transparent;
   &:hover {
-    border: 2px solid var(--el-color-primary);
+    border-color: var(--el-color-primary);
+  }
+  > .ant-layout {
+    flex: 1;
+    min-width: 0;
+    background-color: transparent;
+  }
+  .ant-layout-header {
+    height: 12px !important;
+    line-height: 12px !important;
+    padding: 0 !important;
+  }
+  .ant-layout-sider {
+    width: 16px !important;
+    min-width: 16px !important;
+    max-width: 16px !important;
+    flex: none !important;
+  }
+  .ant-layout-content {
+    min-height: 0;
   }
 }
 
 .active {
-  border: 2px solid var(--el-color-primary);
-}
-
-.el-header {
-  height: 12px;
-}
-
-.el-aside {
-  width: 16px;
+  border-color: var(--el-color-primary);
 }
 
 .left {
-  .el-header {
+  .ant-layout-header {
     background-color: var(--el-fill-color-darker);
   }
-  .el-aside {
+  .ant-layout-sider {
     background-color: var(--el-color-primary);
   }
-  .el-main {
+  .ant-layout-content {
     background-color: var(--el-fill-color-lighter);
   }
 }
 
 .top {
-  .el-header {
+  .ant-layout-header {
     background-color: var(--el-color-primary);
   }
-  .el-main {
+  .ant-layout-content {
     background-color: var(--el-fill-color-lighter);
   }
 }
 
 .left-top {
-  .el-header {
+  .ant-layout-header {
     background-color: var(--el-fill-color-darker);
   }
-  .el-aside {
+  .ant-layout-sider {
     background-color: var(--el-color-primary);
   }
-  .el-main {
+  .ant-layout-content {
     background-color: var(--el-fill-color-lighter);
   }
 }

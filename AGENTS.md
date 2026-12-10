@@ -81,7 +81,7 @@ pnpm test # 单元测试
 - 打包构建工具: Vite 7
 - 路由管理: Vue Router 5
 - 状态管理: Pinia 3
-- UI 组件库: Element Plus
+- UI 组件库: Ant Design Vue
 - CSS 预处理器: Scss
 - 代码校验与格式化: ESLint
 - 开发语言: TypeScript

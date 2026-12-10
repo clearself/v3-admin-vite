@@ -1,30 +1,41 @@
 <script lang="ts" setup>
+import type { ThemeName } from "@@/composables/useTheme"
+import type { MenuInfo } from "ant-design-vue/es/menu/src/interface"
 import { useTheme } from "@@/composables/useTheme"
-import { MagicStick } from "@element-plus/icons-vue"
+import { BgColorsOutlined } from "@ant-design/icons-vue"
 
 const { themeList, activeThemeName, setTheme } = useTheme()
+
+/** 主题菜单点击 */
+function handleThemeMenuClick({ key, domEvent }: MenuInfo) {
+  if (activeThemeName.value === key) return
+  setTheme(domEvent as MouseEvent, key as ThemeName)
+}
 </script>
 
 <template>
-  <el-dropdown trigger="click">
+  <a-dropdown trigger="click">
     <div>
-      <el-tooltip effect="dark" content="主题模式" placement="bottom">
-        <el-icon :size="20">
-          <MagicStick />
-        </el-icon>
-      </el-tooltip>
+      <a-tooltip title="主题模式" placement="bottom">
+        <BgColorsOutlined class="theme-icon" />
+      </a-tooltip>
     </div>
-    <template #dropdown>
-      <el-dropdown-menu>
-        <el-dropdown-item
-          v-for="(theme, index) in themeList"
-          :key="index"
+    <template #overlay>
+      <a-menu :selected-keys="[activeThemeName]" @click="handleThemeMenuClick">
+        <a-menu-item
+          v-for="theme in themeList"
+          :key="theme.name"
           :disabled="activeThemeName === theme.name"
-          @click="(e: MouseEvent) => setTheme(e, theme.name)"
         >
           <span>{{ theme.title }}</span>
-        </el-dropdown-item>
-      </el-dropdown-menu>
+        </a-menu-item>
+      </a-menu>
     </template>
-  </el-dropdown>
+  </a-dropdown>
 </template>
+
+<style lang="scss" scoped>
+.theme-icon {
+  font-size: 20px;
+}
+</style>

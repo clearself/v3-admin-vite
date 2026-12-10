@@ -6,6 +6,11 @@ import { Footer } from "../index"
 const tagsViewStore = useTagsViewStore()
 
 const settingsStore = useSettingsStore()
+
+/** 获取固定 Header 情况下的滚动容器 */
+function getScrollTarget() {
+  return (document.querySelector(".app-scrollbar") as HTMLElement) ?? document.documentElement
+}
 </script>
 
 <template>
@@ -13,7 +18,7 @@ const settingsStore = useSettingsStore()
     <div class="app-scrollbar">
       <!-- key 采用 route.path 和 route.fullPath 有着不同的效果，大多数时候 path 更通用 -->
       <router-view v-slot="{ Component, route }">
-        <transition name="el-fade-in" mode="out-in">
+        <transition name="fade-in" mode="out-in">
           <keep-alive :include="tagsViewStore.cachedViews">
             <component :is="Component" :key="route.path" class="app-container-grow" />
           </keep-alive>
@@ -23,9 +28,9 @@ const settingsStore = useSettingsStore()
       <Footer v-if="settingsStore.showFooter" />
     </div>
     <!-- 返回顶部 -->
-    <el-backtop />
+    <a-back-top :visibility-height="200" />
     <!-- 返回顶部（固定 Header 情况下） -->
-    <el-backtop target=".app-scrollbar" />
+    <a-back-top :target="getScrollTarget" :visibility-height="200" />
   </section>
 </template>
 

@@ -1,0 +1,46 @@
+// Ant Design Vue 全局适配样式
+
+// 分页
+.ant-pagination {
+  // 参考 Bootstrap 的响应式设计 WIDTH = 768
+  @media screen and (max-width: 768px) {
+    .ant-pagination-total-text,
+    .ant-pagination-options,
+    .ant-pagination-jump-prev,
+    .ant-pagination-jump-next,
+    .ant-pagination-prev,
+    .ant-pagination-next {
+      display: none;
+    }
+  }
+}
+
+// 全屏 Loading
+.app-fullscreen-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--el-mask-color);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__text {
+    color: var(--el-text-color-primary);
+    font-size: 14px;
+  }
+}
+
+// 抽屉
+// Ant Design Vue 的 Drawer zIndex 属性只作用于内容层，根节点与蒙层仍为默认的 1000，
+// 会被固定头部（z-index: 1002）和侧边栏（z-index: 2001/2002）遮挡，这里整体提升
+.ant-drawer {
+  z-index: 3000 !important;
+}

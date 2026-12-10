@@ -1,8 +1,10 @@
 <script lang="ts" setup>
+import type { Component, VNode } from "vue"
 import type { RouteRecordRaw } from "vue-router"
 import { isExternal } from "@@/utils/validate"
 import path from "path-browserify"
-import Link from "./Link.vue"
+import { h, resolveDynamicComponent } from "vue"
+import SvgIcon from "~virtual/svg-component"
 
 interface Props {
   item: RouteRecordRaw
@@ -44,24 +46,27 @@ function resolvePath(routePath: string) {
       return path.resolve(basePath, routePath)
   }
 }
+
+/** 渲染菜单图标（优先 svgIcon，其次 antIcon），交给 a-menu 的 icon 机制保证对齐与折叠居中 */
+function renderIcon(meta: RouteRecordRaw["meta"]): VNode | undefined {
+  if (meta?.svgIcon) return h(SvgIcon, { name: meta.svgIcon, class: "menu-icon" })
+  if (meta?.antIcon) return h(resolveDynamicComponent(meta.antIcon) as Component, { class: "menu-icon" })
+  return undefined
+}
 </script>
 
 <template>
   <template v-if="!alwaysShowRootMenu && theOnlyOneChild && !theOnlyOneChild.children">
-    <Link v-if="theOnlyOneChild.meta" :to="resolvePath(theOnlyOneChild.path)">
-      <el-menu-item :index="resolvePath(theOnlyOneChild.path)">
-        <SvgIcon v-if="theOnlyOneChild.meta.svgIcon" :name="theOnlyOneChild.meta.svgIcon" class="svg-icon" />
-        <component v-else-if="theOnlyOneChild.meta.elIcon" :is="theOnlyOneChild.meta.elIcon" class="el-icon" />
-        <template v-if="theOnlyOneChild.meta.title" #title>
-          <span class="title">{{ theOnlyOneChild.meta.title }}</span>
-        </template>
-      </el-menu-item>
-    </Link>
+    <a-menu-item
+      v-if="theOnlyOneChild.meta"
+      :key="resolvePath(theOnlyOneChild.path)"
+      :icon="renderIcon(theOnlyOneChild.meta)"
+    >
+      <span v-if="theOnlyOneChild.meta.title" class="title">{{ theOnlyOneChild.meta.title }}</span>
+    </a-menu-item>
   </template>
-  <el-sub-menu v-else :index="resolvePath(item.path)" teleported>
+  <a-sub-menu v-else :key="resolvePath(item.path)" :icon="renderIcon(item.meta)">
     <template #title>
-      <SvgIcon v-if="item.meta?.svgIcon" :name="item.meta.svgIcon" class="svg-icon" />
-      <component v-else-if="item.meta?.elIcon" :is="item.meta.elIcon" class="el-icon" />
       <span v-if="item.meta?.title" class="title">{{ item.meta.title }}</span>
     </template>
     <template v-if="item.children">
@@ -72,21 +77,13 @@ function resolvePath(routePath: string) {
         :base-path="resolvePath(child.path)"
       />
     </template>
-  </el-sub-menu>
+  </a-sub-menu>
 </template>
 
 <style lang="scss" scoped>
 @import "@@/assets/styles/mixins.scss";
 
-.svg-icon {
-  min-width: 1em;
-  margin-right: 12px;
-  font-size: 18px;
-}
-
-.el-icon {
-  width: 1em !important;
-  margin-right: 12px !important;
+.menu-icon {
   font-size: 18px;
 }
 

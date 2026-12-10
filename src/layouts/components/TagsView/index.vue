@@ -2,7 +2,7 @@
 import type { RouteLocationNormalizedGeneric, RouteRecordRaw, RouterLink } from "vue-router"
 import type { TagView } from "@/pinia/stores/tags-view"
 import { useRouteListener } from "@@/composables/useRouteListener"
-import { Close } from "@element-plus/icons-vue"
+import { CloseOutlined } from "@ant-design/icons-vue"
 import path from "path-browserify"
 import { usePermissionStore } from "@/pinia/stores/permission"
 import { useTagsViewStore } from "@/pinia/stores/tags-view"
@@ -183,9 +183,7 @@ listenerRouteChange((route) => {
         @contextmenu.prevent="openMenu(tag, $event)"
       >
         {{ tag.meta?.title }}
-        <el-icon v-if="!isAffix(tag)" :size="12" @click.prevent.stop="closeSelectedTag(tag)">
-          <Close />
-        </el-icon>
+        <CloseOutlined v-if="!isAffix(tag)" class="tag-close" @click.prevent.stop="closeSelectedTag(tag)" />
       </router-link>
     </ScrollPane>
     <ul v-show="visible" class="contextmenu" :style="{ left: `${left}px`, top: `${top}px` }">
@@ -236,9 +234,10 @@ listenerRouteChange((route) => {
         color: var(--v3-tagsview-tag-active-text-color);
         border-color: var(--v3-tagsview-tag-active-border-color);
       }
-      .el-icon {
+      .tag-close {
         margin-left: 5px;
         margin-right: 1px;
+        font-size: 12px;
         border-radius: 50%;
         &:hover {
           background-color: var(--v3-tagsview-tag-icon-hover-bg-color);

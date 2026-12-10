@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useLayoutMode } from "@@/composables/useLayoutMode"
 import { removeLayoutsConfig } from "@@/utils/local-storage"
-import { Refresh } from "@element-plus/icons-vue"
+import { ReloadOutlined } from "@ant-design/icons-vue"
 import { useSettingsStore } from "@/pinia/stores/settings"
 import SelectLayoutMode from "./SelectLayoutMode.vue"
 
@@ -55,17 +55,24 @@ function resetLayoutsConfig() {
 
 <template>
   <div class="setting-container">
-    <h4>布局配置</h4>
+    <h4 style="margin: 22px 0;font-size: 18px;font-weight: 600;color: var(--el-text-color-regular);">
+      布局配置
+    </h4>
     <SelectLayoutMode />
-    <el-divider />
-    <h4>功能配置</h4>
+    <a-divider />
+    <h4 style="margin: 22px 0;font-size: 18px;font-weight: 600;color: var(--el-text-color-regular);">
+      功能配置
+    </h4>
     <div v-for="(settingValue, settingName, index) in switchSettings" :key="index" class="setting-item">
       <span class="setting-name">{{ settingName }}</span>
-      <el-switch v-model="settingValue.value" :disabled="!isLeft && settingName === '固定 Header'" />
+      <a-switch v-model:checked="settingValue.value" :disabled="!isLeft && settingName === '固定 Header'" />
     </div>
-    <el-button type="danger" :icon="Refresh" @click="resetLayoutsConfig">
+    <a-button type="primary" danger block @click="resetLayoutsConfig">
+      <template #icon>
+        <ReloadOutlined />
+      </template>
       重 置
-    </el-button>
+    </a-button>
   </div>
 </template>
 
@@ -75,17 +82,18 @@ function resetLayoutsConfig() {
 .setting-container {
   padding: 20px;
   .setting-item {
-    font-size: 14px;
+    font-size: 16px;
     color: var(--el-text-color-regular);
     padding: 5px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    line-height: 32px;
     .setting-name {
       @extend %ellipsis;
     }
   }
-  .el-button {
+  .ant-btn {
     margin-top: 40px;
     width: 100%;
   }

@@ -2,7 +2,7 @@
 import type { RouterLink } from "vue-router"
 import Screenfull from "@@/components/Screenfull/index.vue"
 import { useRouteListener } from "@@/composables/useRouteListener"
-import { ArrowLeft, ArrowRight } from "@element-plus/icons-vue"
+import { LeftOutlined, RightOutlined } from "@ant-design/icons-vue"
 import { useSettingsStore } from "@/pinia/stores/settings"
 
 interface Props {
@@ -18,10 +18,10 @@ const settingsStore = useSettingsStore()
 const { listenerRouteChange } = useRouteListener()
 
 /** 滚动条组件元素的引用 */
-const scrollbarRef = useTemplateRef("scrollbarRef")
+const scrollbarRef = useTemplateRef<HTMLDivElement>("scrollbarRef")
 
 /** 滚动条内容元素的引用 */
-const scrollbarContentRef = useTemplateRef("scrollbarContentRef")
+const scrollbarContentRef = useTemplateRef<HTMLDivElement>("scrollbarContentRef")
 
 /** 当前滚动条距离左边的距离 */
 let currentScrollLeft = 0
@@ -30,8 +30,8 @@ let currentScrollLeft = 0
 const translateDistance = 200
 
 /** 滚动时触发 */
-function scroll({ scrollLeft }: { scrollLeft: number }) {
-  currentScrollLeft = scrollLeft
+function scroll(e: Event) {
+  currentScrollLeft = (e.target as HTMLElement).scrollLeft
 }
 
 /** 鼠标滚轮滚动时触发 */
@@ -48,7 +48,7 @@ function getWidth() {
   // 可滚动内容的长度
   const scrollbarContentRefWidth = scrollbarContentRef.value!.clientWidth
   // 滚动可视区宽度
-  const scrollbarRefWidth = scrollbarRef.value!.wrapRef!.clientWidth
+  const scrollbarRefWidth = scrollbarRef.value!.clientWidth
   // 最后剩余可滚动的宽度
   const lastDistance = scrollbarContentRefWidth - scrollbarRefWidth - currentScrollLeft
 
@@ -66,7 +66,7 @@ function scrollTo(direction: "left" | "right", distance: number = translateDista
   } else {
     scrollLeft = Math.min(currentScrollLeft + distance, currentScrollLeft + lastDistance)
   }
-  scrollbarRef.value!.setScrollLeft(scrollLeft)
+  scrollbarRef.value!.scrollLeft = scrollLeft
 }
 
 /** 移动到目标位置 */
@@ -105,21 +105,17 @@ listenerRouteChange(() => {
 
 <template>
   <div class="scroll-container">
-    <el-tooltip content="向左滚动标签（超出最大宽度可点击）">
-      <el-icon class="arrow left" @click="scrollTo('left')">
-        <ArrowLeft />
-      </el-icon>
-    </el-tooltip>
-    <el-scrollbar ref="scrollbarRef" @wheel.passive="wheelScroll" @scroll="scroll" wrap-class="scrollbar-wrap">
+    <a-tooltip title="向左滚动标签（超出最大宽度可点击）">
+      <LeftOutlined class="arrow left" @click="scrollTo('left')" />
+    </a-tooltip>
+    <div ref="scrollbarRef" class="scrollbar-wrap" @wheel.passive="wheelScroll" @scroll="scroll">
       <div ref="scrollbarContentRef" class="scrollbar-content">
         <slot />
       </div>
-    </el-scrollbar>
-    <el-tooltip content="向右滚动标签（超出最大宽度可点击）">
-      <el-icon class="arrow right" @click="scrollTo('right')">
-        <ArrowRight />
-      </el-icon>
-    </el-tooltip>
+    </div>
+    <a-tooltip title="向右滚动标签（超出最大宽度可点击）">
+      <RightOutlined class="arrow right" @click="scrollTo('right')" />
+    </a-tooltip>
     <Screenfull v-if="settingsStore.showScreenfull" :content="true" class="screenfull" />
   </div>
 </template>
@@ -131,6 +127,9 @@ listenerRouteChange(() => {
   display: flex;
   justify-content: space-between;
   .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 40px;
     height: 100%;
     font-size: 18px;
@@ -142,16 +141,22 @@ listenerRouteChange(() => {
       box-shadow: -5px 0 5px -6px var(--el-border-color-darker);
     }
   }
-  .el-scrollbar {
+  .scrollbar-wrap {
     flex: 1;
-    // 防止换行（超出宽度时，显示滚动条）
-    white-space: nowrap;
-    :deep(.scrollbar-wrap) {
-      display: flex;
-      align-items: center;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
     }
     .scrollbar-content {
-      display: inline-block;
+      flex: none;
+      display: flex;
+      align-items: center;
+      height: 100%;
     }
   }
   .screenfull {

@@ -5,7 +5,7 @@ import vue from "@vitejs/plugin-vue"
 import UnoCSS from "unocss/vite"
 import AutoImport from "unplugin-auto-import/vite"
 import SvgComponent from "unplugin-svg-component/vite"
-import { ElementPlusResolver } from "unplugin-vue-components/resolvers"
+import { AntDesignVueResolver } from "unplugin-vue-components/resolvers"
 import Components from "unplugin-vue-components/vite"
 import { defineConfig, loadEnv } from "vite"
 import { ViteMcp } from "vite-plugin-mcp"
@@ -68,7 +68,7 @@ export default defineConfig(({ mode }) => {
            */
           manualChunks: {
             vue: ["vue", "vue-router", "pinia"],
-            element: ["element-plus", "@element-plus/icons-vue"],
+            antd: ["ant-design-vue", "@ant-design/icons-vue"],
             vxe: ["vxe-table"]
           }
         }
@@ -90,10 +90,6 @@ export default defineConfig(({ mode }) => {
             // 打包构建时移除所有注释
             legalComments: "none"
           },
-    // 依赖预构建
-    optimizeDeps: {
-      include: ["element-plus/es/components/*/style/css"]
-    },
     // CSS 相关配置
     css: {
       // 线程中运行 CSS 预处理器
@@ -131,13 +127,13 @@ export default defineConfig(({ mode }) => {
       // 自动按需导入 API
       AutoImport({
         imports: ["vue", "vue-router", "pinia"],
-        dts: "types/auto/auto-imports.d.ts",
-        resolvers: [ElementPlusResolver({ importStyle: false })]
+        dts: "types/auto/auto-imports.d.ts"
       }),
       // 自动按需导入组件
       Components({
         dts: "types/auto/components.d.ts",
-        resolvers: [ElementPlusResolver({ importStyle: false })]
+        // Ant Design Vue 4.x 使用 CSS-in-JS，无需额外引入组件样式
+        resolvers: [AntDesignVueResolver({ importStyle: false })]
       }),
       // 为项目开启 MCP Server
       ViteMcp()
@@ -148,7 +144,7 @@ export default defineConfig(({ mode }) => {
       environment: "happy-dom",
       server: {
         deps: {
-          inline: ["element-plus"]
+          inline: ["ant-design-vue"]
         }
       }
     }

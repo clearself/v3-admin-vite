@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import type { FormRules } from "element-plus"
+import type { FormInstance } from "ant-design-vue"
+import type { Rule } from "ant-design-vue/es/form"
 import type { LoginRequestData } from "./apis/type"
 import ThemeSwitch from "@@/components/ThemeSwitch/index.vue"
-import { Key, Loading, Lock, Picture, User } from "@element-plus/icons-vue"
+import { KeyOutlined, LoadingOutlined, LockOutlined, UserOutlined } from "@ant-design/icons-vue"
+import { message } from "ant-design-vue"
 import { useSettingsStore } from "@/pinia/stores/settings"
 import { useUserStore } from "@/pinia/stores/user"
 import { getCaptchaApi, loginApi } from "./apis"
@@ -20,7 +22,7 @@ const settingsStore = useSettingsStore()
 const { isFocus, handleBlur, handleFocus } = useFocus()
 
 /** 登录表单元素的引用 */
-const loginFormRef = useTemplateRef("loginFormRef")
+const loginFormRef = useTemplateRef<FormInstance>("loginFormRef")
 
 /** 登录按钮 Loading */
 const loading = ref(false)
@@ -36,7 +38,7 @@ const loginFormData: LoginRequestData = reactive({
 })
 
 /** 登录表单校验规则 */
-const loginFormRules: FormRules = {
+const loginFormRules: Record<string, Rule[]> = {
   username: [
     { required: true, message: "请输入用户名", trigger: "blur" }
   ],
@@ -49,23 +51,33 @@ const loginFormRules: FormRules = {
   ]
 }
 
+/** 输入时去除首尾空格 */
+function handleInput(key: keyof LoginRequestData, value: string) {
+  const trimmed = value.trim()
+  if (key === "username") {
+    loginFormData.username = trimmed as LoginRequestData["username"]
+  } else {
+    loginFormData[key] = trimmed
+  }
+}
+
 /** 登录 */
-function handleLogin() {
-  loginFormRef.value?.validate((valid) => {
-    if (!valid) {
-      ElMessage.error("表单校验不通过")
-      return
-    }
-    loading.value = true
-    loginApi(loginFormData).then(({ data }) => {
-      userStore.setToken(data.token)
-      router.push(route.query.redirect ? decodeURIComponent(route.query.redirect as string) : "/")
-    }).catch(() => {
-      createCode()
-      loginFormData.password = ""
-    }).finally(() => {
-      loading.value = false
-    })
+async function handleLogin() {
+  try {
+    await loginFormRef.value?.validate()
+  } catch {
+    message.error("表单校验不通过")
+    return
+  }
+  loading.value = true
+  loginApi(loginFormData).then(({ data }) => {
+    userStore.setToken(data.token)
+    router.push(route.query.redirect ? decodeURIComponent(route.query.redirect as string) : "/")
+  }).catch(() => {
+    createCode()
+    loginFormData.password = ""
+  }).finally(() => {
+    loading.value = false
   })
 }
 
@@ -94,62 +106,63 @@ createCode()
         <img src="@@/assets/images/layouts/logo-text-2.png">
       </div>
       <div class="content">
-        <el-form ref="loginFormRef" :model="loginFormData" :rules="loginFormRules" @keyup.enter="handleLogin">
-          <el-form-item prop="username">
-            <el-input
-              v-model.trim="loginFormData.username"
+        <a-form ref="loginFormRef" :model="loginFormData" :rules="loginFormRules" @keyup.enter="handleLogin">
+          <a-form-item name="username">
+            <a-input
+              :value="loginFormData.username"
               placeholder="用户名"
               type="text"
               tabindex="1"
-              :prefix-icon="User"
               size="large"
-            />
-          </el-form-item>
-          <el-form-item prop="password">
-            <el-input
-              v-model.trim="loginFormData.password"
+              @update:value="(value: string) => handleInput('username', value)"
+            >
+              <template #prefix>
+                <UserOutlined />
+              </template>
+            </a-input>
+          </a-form-item>
+          <a-form-item name="password">
+            <a-input-password
+              :value="loginFormData.password"
               placeholder="密码"
-              type="password"
               tabindex="2"
-              :prefix-icon="Lock"
               size="large"
-              show-password
-              @blur="handleBlur"
-              @focus="handleFocus"
-            />
-          </el-form-item>
-          <el-form-item prop="code">
-            <el-input
-              v-model.trim="loginFormData.code"
-              placeholder="验证码"
-              type="text"
-              tabindex="3"
-              :prefix-icon="Key"
-              maxlength="7"
-              size="large"
+              @update:value="(value: string) => handleInput('password', value)"
               @blur="handleBlur"
               @focus="handleFocus"
             >
-              <template #append>
-                <el-image :src="codeUrl" draggable="false" @click="createCode">
-                  <template #placeholder>
-                    <el-icon>
-                      <Picture />
-                    </el-icon>
-                  </template>
-                  <template #error>
-                    <el-icon>
-                      <Loading />
-                    </el-icon>
-                  </template>
-                </el-image>
+              <template #prefix>
+                <LockOutlined />
               </template>
-            </el-input>
-          </el-form-item>
-          <el-button :loading="loading" type="primary" size="large" @click.prevent="handleLogin">
+            </a-input-password>
+          </a-form-item>
+          <a-form-item name="code">
+            <a-input
+              :value="loginFormData.code"
+              placeholder="验证码"
+              type="text"
+              tabindex="3"
+              :maxlength="7"
+              size="large"
+              @update:value="(value: string) => handleInput('code', value)"
+              @blur="handleBlur"
+              @focus="handleFocus"
+            >
+              <template #prefix>
+                <KeyOutlined />
+              </template>
+              <template #addonAfter>
+                <div class="captcha" @click="createCode">
+                  <img v-if="codeUrl" :src="codeUrl" draggable="false">
+                  <LoadingOutlined v-else />
+                </div>
+              </template>
+            </a-input>
+          </a-form-item>
+          <a-button type="primary" size="large" block :loading="loading" @click.prevent="handleLogin">
             登 录
-          </el-button>
-        </el-form>
+          </a-button>
+        </a-form>
       </div>
     </div>
   </div>
@@ -187,19 +200,28 @@ createCode()
     }
     .content {
       padding: 20px 50px 50px 50px;
-      :deep(.el-input-group__append) {
+      :deep(.ant-input-group-addon) {
         padding: 0;
         overflow: hidden;
-        .el-image {
+        border: none;
+        background-color: transparent;
+        .captcha {
           width: 100px;
           height: 40px;
-          border-left: 0px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           user-select: none;
           cursor: pointer;
           text-align: center;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
         }
       }
-      .el-button {
+      .ant-btn {
         width: 100%;
         margin-top: 10px;
       }

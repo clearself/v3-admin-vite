@@ -5,7 +5,7 @@ import SearchMenu from "@@/components/SearchMenu/index.vue"
 import ThemeSwitch from "@@/components/ThemeSwitch/index.vue"
 import { useDevice } from "@@/composables/useDevice"
 import { useLayoutMode } from "@@/composables/useLayoutMode"
-import { UserFilled } from "@element-plus/icons-vue"
+import { UserOutlined } from "@ant-design/icons-vue"
 import { useAppStore } from "@/pinia/stores/app"
 import { useSettingsStore } from "@/pinia/stores/settings"
 import { useUserStore } from "@/pinia/stores/user"
@@ -27,6 +27,15 @@ const { showNotify, showThemeSwitch, showScreenfull, showSearchMenu } = storeToR
 function toggleSidebar() {
   appStore.toggleSidebar(false)
 }
+
+/** 用户下拉菜单点击 */
+function handleUserMenuClick({ key }: { key: string | number }) {
+  if (key === "logout") {
+    userStore.logout()
+    return
+  }
+  window.open(String(key), "_blank", "noopener,noreferrer")
+}
 </script>
 
 <template>
@@ -44,28 +53,33 @@ function toggleSidebar() {
       <Screenfull v-if="showScreenfull" class="right-menu-item" />
       <ThemeSwitch v-if="showThemeSwitch" class="right-menu-item" />
       <Notify v-if="showNotify" class="right-menu-item" />
-      <el-dropdown>
+      <a-dropdown trigger="click" placement="bottomRight">
         <div class="right-menu-item user">
-          <el-avatar :icon="UserFilled" :size="30" />
+          <a-avatar :size="30">
+            <template #icon>
+              <UserOutlined />
+            </template>
+          </a-avatar>
           <span>{{ userStore.username }}</span>
         </div>
-        <template #dropdown>
-          <el-dropdown-menu>
-            <a target="_blank" href="https://github.com/un-pany/v3-admin-vite">
-              <el-dropdown-item>GitHub</el-dropdown-item>
-            </a>
-            <a target="_blank" href="https://gitee.com/un-pany/v3-admin-vite">
-              <el-dropdown-item>Gitee</el-dropdown-item>
-            </a>
-            <a target="_blank" href="https://atomgit.com/un-pany/v3-admin-vite">
-              <el-dropdown-item>AtomGit</el-dropdown-item>
-            </a>
-            <el-dropdown-item divided @click="userStore.logout">
+        <template #overlay>
+          <a-menu @click="handleUserMenuClick">
+            <a-menu-item key="https://github.com/un-pany/v3-admin-vite">
+              GitHub
+            </a-menu-item>
+            <a-menu-item key="https://gitee.com/un-pany/v3-admin-vite">
+              Gitee
+            </a-menu-item>
+            <a-menu-item key="https://atomgit.com/un-pany/v3-admin-vite">
+              AtomGit
+            </a-menu-item>
+            <a-menu-divider />
+            <a-menu-item key="logout">
               退出登录
-            </el-dropdown-item>
-          </el-dropdown-menu>
+            </a-menu-item>
+          </a-menu>
         </template>
-      </el-dropdown>
+      </a-dropdown>
     </div>
   </div>
 </template>
@@ -93,17 +107,14 @@ function toggleSidebar() {
   }
   .sidebar {
     flex: 1;
-    // 设置 min-width 是为了让 Sidebar 里的 el-menu 宽度自适应
+    // 设置 min-width 是为了让 Sidebar 里的菜单宽度自适应
     min-width: 0px;
-    :deep(.el-menu) {
+    :deep(.ant-menu) {
       background-color: transparent;
+      border-bottom: none;
     }
-    :deep(.el-sub-menu) {
-      &.is-active {
-        .el-sub-menu__title {
-          color: var(--el-color-primary);
-        }
-      }
+    :deep(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
+      color: var(--el-color-primary);
     }
   }
   .right-menu {
@@ -122,7 +133,7 @@ function toggleSidebar() {
     .user {
       display: flex;
       align-items: center;
-      .el-avatar {
+      .ant-avatar {
         margin-right: 10px;
       }
       span {

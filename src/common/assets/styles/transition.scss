@@ -1,5 +1,15 @@
 // https://cn.vuejs.org/guide/built-ins/transition
 
+// fade-in
+.fade-in-enter-active,
+.fade-in-leave-active {
+  transition: opacity 0.3s;
+}
+.fade-in-enter-from,
+.fade-in-leave-to {
+  opacity: 0;
+}
+
 // fade-transform
 .fade-transform-leave-active,
 .fade-transform-enter-active {

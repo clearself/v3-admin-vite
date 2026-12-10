@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { message } from "ant-design-vue"
 import screenfull from "screenfull"
 
 interface Props {
@@ -31,7 +32,7 @@ const fullscreenSvgName = computed(() => (isFullscreen.value ? "fullscreen-exit"
 
 function handleFullscreenClick() {
   const dom = document.querySelector(element) || undefined
-  isEnabled ? screenfull.toggle(dom) : ElMessage.warning("您的浏览器无法工作")
+  isEnabled ? screenfull.toggle(dom) : message.warning("您的浏览器无法工作")
 }
 
 function handleFullscreenChange() {
@@ -73,31 +74,36 @@ function handleContentFullClick() {
   // 开启全屏
   handleFullscreenClick()
 }
+
+/** 内容区菜单点击 */
+function handleContentMenuClick({ key }: { key: string | number }) {
+  key === "large" ? handleContentLargeClick() : handleContentFullClick()
+}
 // #endregion
 </script>
 
 <template>
   <div>
     <!-- 全屏 -->
-    <el-tooltip v-if="!content" effect="dark" :content="fullscreenTips" placement="bottom">
+    <a-tooltip v-if="!content" :title="fullscreenTips" placement="bottom">
       <SvgIcon :name="fullscreenSvgName" @click="handleFullscreenClick" class="svg-icon" />
-    </el-tooltip>
+    </a-tooltip>
     <!-- 内容区 -->
-    <el-dropdown v-else :disabled="isFullscreen">
+    <a-dropdown v-else :disabled="isFullscreen">
       <SvgIcon :name="contentLargeSvgName" class="svg-icon" />
-      <template #dropdown>
-        <el-dropdown-menu>
+      <template #overlay>
+        <a-menu @click="handleContentMenuClick">
           <!-- 内容区放大 -->
-          <el-dropdown-item @click="handleContentLargeClick">
+          <a-menu-item key="large">
             {{ contentLargeTips }}
-          </el-dropdown-item>
+          </a-menu-item>
           <!-- 内容区全屏 -->
-          <el-dropdown-item @click="handleContentFullClick">
+          <a-menu-item key="full">
             内容区全屏
-          </el-dropdown-item>
-        </el-dropdown-menu>
+          </a-menu-item>
+        </a-menu>
       </template>
-    </el-dropdown>
+    </a-dropdown>
   </div>
 </template>
 

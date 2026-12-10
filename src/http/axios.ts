@@ -1,5 +1,6 @@
 import type { AxiosInstance, AxiosRequestConfig } from "axios"
 import { getToken } from "@@/utils/local-storage"
+import { message } from "ant-design-vue"
 import axios from "axios"
 import { get, merge } from "lodash-es"
 import { useUserStore } from "@/pinia/stores/user"
@@ -27,7 +28,7 @@ function createInstance() {
       const code = apiData.code
       // 如果没有 code, 代表这不是项目后端开发的 api
       if (code === undefined) {
-        ElMessage.error("非本系统的接口")
+        message.error("非本系统的接口")
         return Promise.reject(new Error("非本系统的接口"))
       }
       switch (code) {
@@ -39,7 +40,7 @@ function createInstance() {
           return useUserStore().logout()
         default:
           // 不是正确的 code
-          ElMessage.error(apiData.message || "Error")
+          message.error(apiData.message || "Error")
           return Promise.reject(apiData)
       }
     },
@@ -84,7 +85,7 @@ function createInstance() {
           error.message = "HTTP 版本不受支持"
           break
       }
-      ElMessage.error(error.message)
+      message.error(error.message)
       return Promise.reject(error)
     }
   )

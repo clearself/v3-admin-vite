@@ -1,11 +1,11 @@
 import type { App } from "vue"
-import { installElementPlusIcons } from "./element-plus-icons"
+import { installAntDesignIcons } from "./ant-design-icons"
 import { installPermissionDirective } from "./permission-directive"
 import { installSvgIcon } from "./svg-icon"
 import { installVxeTable } from "./vxe-table"
 
 export function installPlugins(app: App) {
-  installElementPlusIcons(app)
+  installAntDesignIcons(app)
   installPermissionDirective(app)
   installSvgIcon(app)
   installVxeTable(app)

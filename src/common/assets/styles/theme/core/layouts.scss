@@ -4,24 +4,22 @@
   // 侧边栏
   .sidebar-container {
     background-color: var(--el-bg-color);
-    .el-menu {
-      background-color: var(--el-bg-color);
-      .el-menu-item {
-        background-color: var(--el-bg-color);
-        &.is-active,
+    .ant-menu {
+      background-color: transparent;
+      .ant-menu-item,
+      .ant-menu-submenu-title {
+        background-color: transparent;
+        &.ant-menu-item-selected,
         &:hover {
           background-color: var(--el-bg-color-overlay);
           color: #ffffff;
         }
       }
-    }
-    .el-sub-menu__title {
-      background-color: var(--el-bg-color);
-    }
-    .el-sub-menu {
-      &.is-active {
-        > .el-sub-menu__title {
-          color: #ffffff;
+      .ant-menu-submenu {
+        &.ant-menu-submenu-selected {
+          > .ant-menu-submenu-title {
+            color: #ffffff;
+          }
         }
       }
     }

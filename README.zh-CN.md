@@ -12,7 +12,7 @@
 
 ## 简介 <a href="https://juejin.cn/post/7660780385584316454"><img src="https://img.shields.io/badge/AI-Coding-black" alt="AI Coding"></a>
 
-V3 Admin Vite 是一个 AI 友好的后台管理系统模板，基于 Vue3、Vite、TypeScript、Element Plus 等主流技术，并且具备优秀的 Vibe Coding 体验！
+V3 Admin Vite 是一个 AI 友好的后台管理系统模板，基于 Vue3、Vite、TypeScript、Ant Design Vue 等主流技术，并且具备优秀的 Vibe Coding 体验！
 
 _支持 Claude Code、CodeX、Cursor、Trae、Antigravity 等主流 AI Coding 工具_
 
@@ -199,7 +199,7 @@ npx skills experimental_install
 
 **Vue3**：采用 Vue3 + script setup 最新的 Vue3 组合式 API
 
-**Element Plus**：Element UI 的 Vue3 版本
+**Ant Design Vue**：企业级 UI 设计语言的 Vue3 实现
 
 **Pinia**：传说中的 Vuex5
 
@@ -211,7 +211,7 @@ npx skills experimental_install
 
 **pnpm**：更快速的，节省磁盘空间的包管理工具
 
-**Scss**：和 Element Plus 保持一致
+**Scss**：和 Ant Design Vue 保持一致
 
 **CSS 变量**：主要控制项目的布局和颜色
 

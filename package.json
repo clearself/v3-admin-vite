@@ -2,7 +2,7 @@
   "name": "v3-admin-vite",
   "type": "module",
   "version": "5.2.0",
-  "description": "AI-friendly admin template, built with Vue3, Vite, TypeScript, Element Plus, and more",
+  "description": "AI-friendly admin template, built with Vue3, Vite, TypeScript, Ant Design Vue, and more",
   "author": "pany <939630029@qq.com> (https://github.com/pany-ang)",
   "repository": "https://github.com/un-pany/v3-admin-vite",
   "scripts": {
@@ -15,10 +15,10 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "2.3.2",
+    "@ant-design/icons-vue": "7.0.1",
+    "ant-design-vue": "4.2.6",
     "axios": "1.18.1",
     "dayjs": "1.11.21",
-    "element-plus": "2.14.2",
     "lodash-es": "4.18.1",
     "mitt": "3.0.1",
     "normalize.css": "8.0.1",

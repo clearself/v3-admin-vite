@@ -39,20 +39,20 @@ listenerRouteChange((route) => {
 </script>
 
 <template>
-  <el-breadcrumb>
-    <el-breadcrumb-item v-for="(item, index) in breadcrumbs" :key="item.path">
+  <a-breadcrumb>
+    <a-breadcrumb-item v-for="(item, index) in breadcrumbs" :key="item.path">
       <span v-if="item.redirect === 'noRedirect' || index === breadcrumbs.length - 1" class="no-redirect">
         {{ item.meta.title }}
       </span>
       <a v-else @click.prevent="handleLink(item)">
         {{ item.meta.title }}
       </a>
-    </el-breadcrumb-item>
-  </el-breadcrumb>
+    </a-breadcrumb-item>
+  </a-breadcrumb>
 </template>
 
 <style lang="scss" scoped>
-.el-breadcrumb {
+.ant-breadcrumb {
   display: flex;
   align-items: center;
   .no-redirect {

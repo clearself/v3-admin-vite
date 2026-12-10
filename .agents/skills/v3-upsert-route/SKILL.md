@@ -21,7 +21,7 @@ metadata:
    - **常驻路由**（constantRoutes）：所有登录用户可访问
    - **动态路由**（dynamicRoutes）：需要角色或权限控制
 4. **权限配置**（仅动态路由）：角色如 `["admin"]`、`["admin", "editor"]`，权限标识字符如 `["permission:page-level"]`
-5. **图标**：Element Plus 图标名（elIcon）或 SVG 图标名（svgIcon）
+5. **图标**：Ant Design Vue 图标名（antIcon）或 SVG 图标名（svgIcon）
 6. **子路由信息**：路径、标题、权限配置、图标等
 
 如果用户信息不完整，主动询问补全后再生成。
@@ -75,7 +75,7 @@ metadata:
       name: "SchoolList",
       meta: {
         title: "学校管理",
-        elIcon: "School"
+        antIcon: "BankOutlined"
       }
     }
   ]
@@ -94,7 +94,7 @@ metadata:
   name: "School",
   meta: {
     title: "学校管理",
-    elIcon: "School"
+    antIcon: "BankOutlined"
   },
   children: [
     {
@@ -176,7 +176,7 @@ metadata:
   path: "/link",
   meta: {
     title: "外部链接",
-    elIcon: "Link"
+    antIcon: "LinkOutlined"
   },
   children: [
     {
@@ -241,7 +241,7 @@ metadata:
 |------|------|------|
 | `title` | `string` | 菜单标题（中文） |
 | `hidden` | `boolean` | 默认 false，设为 true 时不在侧边栏显示 |
-| `elIcon` | `ElementPlusIconsName` | Element Plus 图标名 |
+| `antIcon` | `AntDesignIconsName` | Ant Design Vue 图标名 |
 | `svgIcon` | `SvgName` | SVG 图标名（`src/common/assets/icons/` 下） |
 | `roles` | `string[]` | 可访问的角色列表（仅动态路由） |
 | `permissions` | `string[]` | 可访问的权限标识字符列表（仅动态路由） |
@@ -251,7 +251,7 @@ metadata:
 | `breadcrumb` | `boolean` | 默认 true，设为 false 时不在面包屑中显示 |
 | `activeMenu` | `string` | 如 `/xxx/xxx`，进入该路由时高亮指定的侧边栏菜单项，适合 `hidden` 路由 |
 
-`svgIcon` 和 `elIcon` 同时设置时，`svgIcon` 优先生效。
+`svgIcon` 和 `antIcon` 同时设置时，`svgIcon` 优先生效。
 
 当路由设置 `redirect: "noRedirect"` 时，该路由在面包屑中显示为纯文本（不可点击），适用于有子路由但自身不应被直接访问的父路由。
 
@@ -284,7 +284,7 @@ metadata:
 
 **单页面模块 vs 多页面模块** — 功能独立的页面用单页面结构；有关联的多个子功能用多页面结构。
 
-**图标选择** — 优先使用 Element Plus 图标（elIcon），项目自定义图标使用 svgIcon。
+**图标选择** — 优先使用 Ant Design Vue 图标（antIcon），项目自定义图标使用 svgIcon。
 
 ## 验证清单
 

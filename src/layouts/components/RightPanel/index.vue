@@ -1,18 +1,16 @@
 <script lang="ts" setup>
-import { Setting } from "@element-plus/icons-vue"
+import { SettingOutlined } from "@ant-design/icons-vue"
 
 const show = ref(false)
 </script>
 
 <template>
   <div class="handle-button" @click="show = true">
-    <el-icon :size="20">
-      <Setting />
-    </el-icon>
+    <SettingOutlined class="icon" />
   </div>
-  <el-drawer v-model="show" size="300px" :with-header="false">
+  <a-drawer v-model:open="show" :width="300" :closable="false">
     <slot />
-  </el-drawer>
+  </a-drawer>
 </template>
 
 <style lang="scss" scoped>
@@ -31,5 +29,8 @@ const show = ref(false)
   display: flex;
   align-items: center;
   justify-content: center;
+  .icon {
+    font-size: 20px;
+  }
 }
 </style>
