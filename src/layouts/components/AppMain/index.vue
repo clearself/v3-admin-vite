@@ -43,8 +43,10 @@ function getScrollTarget() {
 }
 
 .app-scrollbar {
+  padding: 10px 10px 0;
   flex-grow: 1;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: hidden;
   @extend %scrollbar;
   display: flex;
   flex-direction: column;

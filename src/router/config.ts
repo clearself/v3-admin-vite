@@ -24,14 +24,14 @@ interface RouterConfig {
 
 const VITE_ROUTER_HISTORY = import.meta.env.VITE_ROUTER_HISTORY
 
-const VITE_PUBLIC_PATH = import.meta.env.VITE_PUBLIC_PATH
+const VITE_BASE_PATH = import.meta.env.VITE_BASE_PATH
 
 export const DASHBOARD_PATH = "/dashboard"
 
 export const REDIRECT_PATH = "/redirect"
 
 export const routerConfig: RouterConfig = {
-  history: VITE_ROUTER_HISTORY === "hash" ? createWebHashHistory(VITE_PUBLIC_PATH) : createWebHistory(VITE_PUBLIC_PATH),
+  history: VITE_ROUTER_HISTORY === "hash" ? createWebHashHistory(VITE_BASE_PATH) : createWebHistory(VITE_BASE_PATH),
   dynamic: true,
   thirdLevelRouteCache: false
 }

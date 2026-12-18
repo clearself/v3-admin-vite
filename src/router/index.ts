@@ -20,20 +20,20 @@ export const constantRoutes: RouteRecordRaw[] = [
     children: [
       {
         path: ":path(.*)",
-        component: () => import("@/pages/redirect/index.vue")
+        component: () => import("@/views/redirect/index.vue")
       }
     ]
   },
   {
     path: "/403",
-    component: () => import("@/pages/error/403.vue"),
+    component: () => import("@/views/error/403.vue"),
     meta: {
       hidden: true
     }
   },
   {
     path: "/404",
-    component: () => import("@/pages/error/404.vue"),
+    component: () => import("@/views/error/404.vue"),
     meta: {
       hidden: true
     },
@@ -41,7 +41,7 @@ export const constantRoutes: RouteRecordRaw[] = [
   },
   {
     path: "/login",
-    component: () => import("@/pages/login/index.vue"),
+    component: () => import("@/views/login/index.vue"),
     meta: {
       hidden: true
     }
@@ -53,11 +53,11 @@ export const constantRoutes: RouteRecordRaw[] = [
     children: [
       {
         path: "dashboard",
-        component: () => import("@/pages/dashboard/index.vue"),
+        component: () => import("@/views/dashboard/index.vue"),
         name: "Dashboard",
         meta: {
-          title: "首页",
-          svgIcon: "dashboard",
+          title: "fly.menu.home",
+          icon: "dashboard",
           affix: true
         }
       }

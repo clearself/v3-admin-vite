@@ -22,6 +22,7 @@ export function registerNavigationGuard(router: Router) {
     const userStore = useUserStore()
     const permissionStore = usePermissionStore()
     // 如果没有登录
+    console.log(getToken(), "getToken()")
     if (!getToken()) {
       // 如果在免登录的白名单中，则直接进入
       if (isWhiteList(to)) return true
@@ -34,16 +35,20 @@ export function registerNavigationGuard(router: Router) {
     if (userStore.isGotUserInfo) return true
     // 否则要重新获取权限信息
     try {
+      console.log("获取用户信息")
       await userStore.getInfo()
+      console.log("获取用户信息3333")
       // 注意：角色和权限必须是数组！ 例如: ["admin"] 或 ["permission:page-level"]
-      const { roles, permissions } = userStore
+      // const { roles, permissions } = userStore
       // 生成可访问的 Routes
-      routerConfig.dynamic ? permissionStore.setRoutes({ roles, permissions }) : permissionStore.setAllRoutes()
+      // routerConfig.dynamic ? permissionStore.setRoutes({ roles, permissions }) : permissionStore.setAllRoutes()
+      await permissionStore.generateRoutes()
       // 将 "有访问权限的动态路由" 添加到 Router 中
       permissionStore.addRoutes.forEach(route => router.addRoute(route))
       // 设置 replace: true, 因此导航将不会留下历史记录
       return { ...to, replace: true }
     } catch (error) {
+      console.log("获取用户信息111111")
       // 过程中发生任何错误，都直接重置 Token，并重定向到登录页面
       userStore.resetToken()
       message.error((error as Error).message || "路由守卫发生错误")

@@ -1,17 +1,19 @@
-import { getCurrentUserApi } from "@@/apis/users"
 import { setToken as _setToken, getToken, removeToken } from "@@/utils/local-storage"
+// import defAva from "@/common/assets/images/profile.jpg"
 import { pinia } from "@/pinia"
 import { resetRouter, router } from "@/router"
+import { getInfoApi, loginApi, logoutApi } from "@/views/login/server"
 import { useSettingsStore } from "./settings"
 import { useTagsViewStore } from "./tags-view"
 
 export const useUserStore = defineStore("user", () => {
   const token = ref<string>(getToken() || "")
-
+  const avatar = ref<any>(null)
   const roles = ref<string[]>([])
 
   const permissions = ref<string[]>([])
 
+  const userId = ref<string>("")
   const username = ref<string>("")
 
   const isGotUserInfo = ref<boolean>(false)
@@ -19,19 +21,58 @@ export const useUserStore = defineStore("user", () => {
   const tagsViewStore = useTagsViewStore()
 
   const settingsStore = useSettingsStore()
-
   // 设置 Token
   const setToken = (value: string) => {
     _setToken(value)
     token.value = value
   }
 
+  const login = (userInfo: any) => {
+    const username = userInfo.username.trim()
+    const password = userInfo.password
+    const code = userInfo.code
+    const uuid = userInfo.uuid
+    return new Promise((resolve, reject) => {
+      loginApi(username, password, code, uuid)
+        .then((res: any) => {
+          setToken(res.data.token)
+          resolve(res)
+        })
+        .catch((error) => {
+          reject(error)
+        })
+    })
+  }
   // 获取用户详情
   const getInfo = async () => {
-    const { data } = await getCurrentUserApi()
-    username.value = data.username
-    roles.value = data.roles ?? []
-    permissions.value = data.permissions ?? []
+    const res: any = await getInfoApi()
+    console.log(res, "3333333333333333")
+    const user: any = res.user
+
+    // const avatar = user.avatar === "" || user.avatar == null ? defAva : import.meta.env.VITE_API_URL + user.avatar
+
+    // if (res.roles && res.roles.length > 0) {
+    //   // 验证返回的roles是否是一个非空数组
+    //   this.roles = res.roles
+    //   this.permissions = res.permissions
+    // } else {
+    //   this.roles = ["ROLE_DEFAULT"]
+    // }
+    // this.name = user.userName
+    // this.userId = `${user.userId}`
+    // this.avatar = avatar
+    // this.deptName = user.deptName
+
+    username.value = user.username
+    userId.value = user?.userId
+    // avatar.value = avatar
+    if (res.roles && res.roles.length > 0) {
+      // 验证返回的roles是否是一个非空数组
+      roles.value = res.roles ?? []
+      permissions.value = res.permissions ?? []
+    } else {
+      roles.value = ["ROLE_DEFAULT"]
+    }
     // 防止路由守卫逻辑进入无限循环
     isGotUserInfo.value = true
   }
@@ -47,11 +88,20 @@ export const useUserStore = defineStore("user", () => {
 
   // 登出
   const logout = () => {
-    resetToken()
-    resetRouter()
-    resetTagsView()
-    // 重定向到登录页
-    router.replace("/login")
+    return new Promise<void>((resolve, reject) => {
+      logoutApi()
+        .then(() => {
+          resetToken()
+          resetRouter()
+          resetTagsView()
+          // 重定向到登录页
+          router.replace("/login")
+          resolve()
+        })
+        .catch((error: any) => {
+          reject(error)
+        })
+    })
   }
 
   // 重置 Token
@@ -71,7 +121,7 @@ export const useUserStore = defineStore("user", () => {
     }
   }
 
-  return { token, roles, permissions, username, isGotUserInfo, setToken, getInfo, changeUser, logout, resetToken }
+  return { token, avatar, roles, permissions, username, userId, isGotUserInfo, setToken, login, getInfo, changeUser, logout, resetToken }
 })
 
 /**

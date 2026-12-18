@@ -140,6 +140,13 @@ function handleMenuClick({ key }: { key: string | number }) {
 // 左侧模式（深色菜单）的选中态：整行高亮 + 左侧主题色描边
 .sidebar-menu.ant-menu-dark {
   background-color: transparent;
+  // 覆盖 AntDV dark 主题按下态的默认主色实心背景（colorItemBgSelected = colorPrimary），
+  // 否则点击菜单时 :active 会闪一下亮蓝色块再渐隐，表现为"高亮一下"。
+  // 仅作用于 .ant-menu-dark（左侧模式），顶部/混合模式的 light 菜单不受影响。
+  :deep(.ant-menu-item:not(.ant-menu-item-selected):active),
+  :deep(.ant-menu-submenu-title:active) {
+    background-color: v-bind(sidebarMenuHoverBgColor) !important;
+  }
   :deep(.ant-menu-item-selected) {
     background-color: v-bind(sidebarMenuHoverBgColor) !important;
     color: v-bind(activeTextColor) !important;

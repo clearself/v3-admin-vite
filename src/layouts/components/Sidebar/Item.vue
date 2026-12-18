@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { Component, VNode } from "vue"
 import type { RouteRecordRaw } from "vue-router"
+import type { SvgName } from "~virtual/svg-component"
+import IconSvg from "@@/components/IconSvg/index.vue"
 import { isExternal } from "@@/utils/validate"
 import path from "path-browserify"
 import { h, resolveDynamicComponent } from "vue"
@@ -49,10 +51,43 @@ function resolvePath(routePath: string) {
 
 /** 渲染菜单图标（优先 svgIcon，其次 antIcon），交给 a-menu 的 icon 机制保证对齐与折叠居中 */
 function renderIcon(meta: RouteRecordRaw["meta"]): VNode | undefined {
-  if (meta?.svgIcon) return h(SvgIcon, { name: meta.svgIcon, class: "menu-icon" })
-  if (meta?.antIcon) return h(resolveDynamicComponent(meta.antIcon) as Component, { class: "menu-icon" })
+  if (meta?.icon) return h(SvgIcon, { name: String(meta.icon) as SvgName, class: "menu-icon" })
   return undefined
 }
+
+const menuTransform = ref<any>(
+  {
+    "fly.menu.home": "首页",
+    "fly.menu.vue-super-ui": "Vue Super UI官网",
+    "fly.menu.example": "功能示例展示",
+    "fly.menu.example.enumer": "前端实现导入导出",
+    "fly.menu.example.table": "表格数据展示",
+    "fly.menu.example.components": "组件展示",
+    "fly.menu.example.workFlow": "工作流BPMN",
+    "fly.menu.example.report": "Super UI访问统计",
+    "fly.menu.example.gantt": "甘特图",
+    "fly.menu.example.deepseek": "AI助手",
+    "fly.menu.example.three": "3D模型",
+    "fly.menu.example.markmap": "Markdown转思维导图",
+    "fly.menu.example.print": "打印",
+    "fly.menu.three": "3D场景",
+    "fly.menu.three.init": "初始化",
+    "fly.menu.main.category": "主类目",
+    "fly.menu.system": "系统管理",
+    "fly.menu.system.user": "用户管理",
+    "fly.menu.system.role": "角色管理",
+    "fly.menu.system.menu": "菜单管理",
+    "fly.menu.system.dept": "部门管理",
+    "fly.menu.system.post": "岗位管理",
+    "fly.menu.system.dict": "字典管理",
+    "fly.menu.system.config": "参数管理",
+    "fly.menu.system.notice": "通知公告",
+    "fly.menu.system.logs": "日志管理",
+    "fly.menu.system.logs.login": "登录日志",
+    "fly.menu.example.knowledge": "知识库",
+    "fly.menu.example.cesiumMap": "天地图"
+  }
+)
 </script>
 
 <template>
@@ -62,12 +97,12 @@ function renderIcon(meta: RouteRecordRaw["meta"]): VNode | undefined {
       :key="resolvePath(theOnlyOneChild.path)"
       :icon="renderIcon(theOnlyOneChild.meta)"
     >
-      <span v-if="theOnlyOneChild.meta.title" class="title">{{ theOnlyOneChild.meta.title }}</span>
+      <span v-if="theOnlyOneChild.meta.title" class="title">{{ menuTransform[theOnlyOneChild.meta.title] }}</span>
     </a-menu-item>
   </template>
   <a-sub-menu v-else :key="resolvePath(item.path)" :icon="renderIcon(item.meta)">
     <template #title>
-      <span v-if="item.meta?.title" class="title">{{ item.meta.title }}</span>
+      <span v-if="item.meta?.title" class="title">{{ menuTransform[item.meta.title] }}</span>
     </template>
     <template v-if="item.children">
       <Item
@@ -84,7 +119,7 @@ function renderIcon(meta: RouteRecordRaw["meta"]): VNode | undefined {
 @import "@@/assets/styles/mixins.scss";
 
 .menu-icon {
-  font-size: 18px;
+  font-size: 14px !important;
 }
 
 .title {

@@ -9,18 +9,18 @@ declare module 'vue' {
   export interface GlobalComponents {
     SvgIcon: import("vue").DefineComponent<{
         name: {
-            type: import("vue").PropType<"dashboard" | "fullscreen-exit" | "fullscreen" | "keyboard-down" | "keyboard-enter" | "keyboard-esc" | "keyboard-up" | "search">;
+            type: import("vue").PropType<"403" | "404" | "bug" | "build" | "button" | "cascader" | "chart" | "checkbox" | "clipboard" | "code" | "color" | "component" | "dashboard" | "date-range" | "date" | "dict" | "documentation" | "download" | "drag" | "druid" | "edit" | "education" | "email" | "example" | "excel" | "eye-open" | "eye" | "form" | "fullscreen-exit" | "fullscreen" | "github" | "guide" | "icon" | "input" | "international" | "job" | "keyboard-down" | "keyboard-enter" | "keyboard-esc" | "keyboard-up" | "language" | "link" | "list" | "lock" | "log" | "logininfor" | "message" | "money" | "monitor" | "nested" | "number" | "online" | "password" | "pdf" | "people" | "peoples" | "phone" | "post" | "qq" | "question" | "radio" | "rate" | "redis-list" | "redis" | "row" | "search" | "select" | "server" | "shopping" | "size" | "skill" | "slider" | "star" | "swagger" | "switch" | "system" | "tab" | "table" | "textarea" | "theme" | "themeSetting" | "time-range" | "time" | "tool" | "tree-table" | "tree" | "upload" | "user" | "validCode" | "wechat" | "zip">;
             default: string;
             required: true;
         };
     }, {}, unknown, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{
         name: {
-            type: import("vue").PropType<"dashboard" | "fullscreen-exit" | "fullscreen" | "keyboard-down" | "keyboard-enter" | "keyboard-esc" | "keyboard-up" | "search">;
+            type: import("vue").PropType<"403" | "404" | "bug" | "build" | "button" | "cascader" | "chart" | "checkbox" | "clipboard" | "code" | "color" | "component" | "dashboard" | "date-range" | "date" | "dict" | "documentation" | "download" | "drag" | "druid" | "edit" | "education" | "email" | "example" | "excel" | "eye-open" | "eye" | "form" | "fullscreen-exit" | "fullscreen" | "github" | "guide" | "icon" | "input" | "international" | "job" | "keyboard-down" | "keyboard-enter" | "keyboard-esc" | "keyboard-up" | "language" | "link" | "list" | "lock" | "log" | "logininfor" | "message" | "money" | "monitor" | "nested" | "number" | "online" | "password" | "pdf" | "people" | "peoples" | "phone" | "post" | "qq" | "question" | "radio" | "rate" | "redis-list" | "redis" | "row" | "search" | "select" | "server" | "shopping" | "size" | "skill" | "slider" | "star" | "swagger" | "switch" | "system" | "tab" | "table" | "textarea" | "theme" | "themeSetting" | "time-range" | "time" | "tool" | "tree-table" | "tree" | "upload" | "user" | "validCode" | "wechat" | "zip">;
             default: string;
             required: true;
         };
     }>>, {
-        name: "dashboard" | "fullscreen-exit" | "fullscreen" | "keyboard-down" | "keyboard-enter" | "keyboard-esc" | "keyboard-up" | "search";
+        name: "403" | "404" | "bug" | "build" | "button" | "cascader" | "chart" | "checkbox" | "clipboard" | "code" | "color" | "component" | "dashboard" | "date-range" | "date" | "dict" | "documentation" | "download" | "drag" | "druid" | "edit" | "education" | "email" | "example" | "excel" | "eye-open" | "eye" | "form" | "fullscreen-exit" | "fullscreen" | "github" | "guide" | "icon" | "input" | "international" | "job" | "keyboard-down" | "keyboard-enter" | "keyboard-esc" | "keyboard-up" | "language" | "link" | "list" | "lock" | "log" | "logininfor" | "message" | "money" | "monitor" | "nested" | "number" | "online" | "password" | "pdf" | "people" | "peoples" | "phone" | "post" | "qq" | "question" | "radio" | "rate" | "redis-list" | "redis" | "row" | "search" | "select" | "server" | "shopping" | "size" | "skill" | "slider" | "star" | "swagger" | "switch" | "system" | "tab" | "table" | "textarea" | "theme" | "themeSetting" | "time-range" | "time" | "tool" | "tree-table" | "tree" | "upload" | "user" | "validCode" | "wechat" | "zip";
     }>;
   }
 }

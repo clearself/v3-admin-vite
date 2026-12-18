@@ -122,7 +122,7 @@ function handleUserMenuClick({ key }: { key: string | number }) {
     height: 100%;
     display: flex;
     align-items: center;
-    &-item {
+    .right-menu-item {
       height: 20px;
       margin: 0 10px;
       cursor: pointer;

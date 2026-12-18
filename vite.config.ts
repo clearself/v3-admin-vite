@@ -13,10 +13,10 @@ import svgLoader from "vite-svg-loader"
 
 // Configuring Vite: https://cn.vite.dev/config
 export default defineConfig(({ mode }) => {
-  const { VITE_PUBLIC_PATH } = loadEnv(mode, process.cwd(), "") as ImportMetaEnv
+  const { VITE_BASE_PATH } = loadEnv(mode, process.cwd(), "") as ImportMetaEnv
   return {
     // 开发或打包构建时用到的公共基础路径
-    base: VITE_PUBLIC_PATH,
+    base: VITE_BASE_PATH,
     resolve: {
       alias: {
         // @ 符号指向 src 目录
@@ -37,14 +37,24 @@ export default defineConfig(({ mode }) => {
       open: true,
       // 反向代理
       proxy: {
-        "/api/v1": {
-          target: "https://apifoxmock.com/m1/2930465-2145633-default",
-          // 是否为 WebSocket
-          ws: false,
-          // 是否允许跨域
-          changeOrigin: true
+        // 本地开发环境通过代理实现跨域，生产环境使用 nginx 转发
+        "/api/": {
+          // target: 'http://localhost:8080/', // 后端服务实际地址
+          target: "http://101.43.221.193:8080/", // 后端服务实际地址
+          changeOrigin: true,
+          ws: true,
+          rewrite: path => path.replace(/^\/api/, "")
         }
       },
+      // proxy: {
+      //   "/api/v1": {
+      //     target: "https://apifoxmock.com/m1/2930465-2145633-default",
+      //     // 是否为 WebSocket
+      //     ws: false,
+      //     // 是否允许跨域
+      //     changeOrigin: true
+      //   }
+      // },
       // 是否允许跨域
       cors: true,
       // 预热常用文件，提高初始页面加载速度
@@ -91,9 +101,16 @@ export default defineConfig(({ mode }) => {
             legalComments: "none"
           },
     // CSS 相关配置
+
     css: {
-      // 线程中运行 CSS 预处理器
       preprocessorMaxWorkers: true
+      // preprocessorOptions: {
+      //   scss: {
+      //     // 两种方式都可以
+      //     additionalData: "@import \"@/common/assets/styles/global.scss\";"
+      //     // additionalData: '@use "@/assets/scss/global.scss" as *;'
+      //   }
+      // }
     },
     // 插件配置
     plugins: [
