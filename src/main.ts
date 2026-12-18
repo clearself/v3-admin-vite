@@ -15,7 +15,7 @@ import "@@/assets/styles/index.scss"
 // import "virtual:uno.css"
 
 import "@@/assets/iconfont/iconfont.css"
-import "@@/assets/styles/global.scss"
+import "@@/assets/scss/global.scss"
 // 创建应用实例
 const app = createApp(App)
 

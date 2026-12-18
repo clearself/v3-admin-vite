@@ -12,7 +12,7 @@ import { deleteItem, emptyAll, init } from "./server"
 // const { proxy } = getCurrentInstance() as any
 // const { sys_common_status } = proxy.useDict("sys_common_status")
 const { filterOption } = userFilterOption()
-const { pagination, loading, scrollY, selectedRowKeys, rowSelection } = useTable()
+const { pagination, loading, scrollY, selectedRowKeys, rowSelection, gutter, getColSpan, labelCol } = useTable()
 
 const { columns } = useList()
 
@@ -105,48 +105,45 @@ function handleTableChange(page: any) {
 <template>
   <div class="search-wrapper">
     <a-card size="small">
-      <a-form :model="searchParams" layout="inline">
-        <a-form-item label="登录地址">
-          <a-input
-            allow-clear
-            v-model:value.trim="searchParams.ipaddr"
-            placeholder="请输入"
-            style="width: 220px"
-          />
-        </a-form-item>
-        <a-form-item label="用户名称">
-          <a-input
-            allow-clear
-            v-model:value.trim="searchParams.userName"
-            placeholder="请输入"
-            style="width: 220px"
-          />
-        </a-form-item>
-        <!-- <a-form-item label="登录状态">
-          <a-select
-            show-search
-            :filter-option="filterOption"
-            :options="sys_common_status"
-            allow-clear
-            placeholder="请选择"
-            style="width: 220px"
-            v-model:value="searchParams.status"
-          />
-        </a-form-item> -->
-        <a-form-item>
-          <div>
-            <a-button :loading="loading" type="primary" @click="search">
-              查询
-            </a-button>
-            <a-button :loading="loading" class="ml-1" @click="reset">
-              重置
-            </a-button>
-          </div>
-        </a-form-item>
+      <a-form :model="searchParams" class="search-form" layout="horizontal" label-wrap :label-col="labelCol()">
+        <a-row :gutter="gutter" class="search-form-row">
+          <a-col v-bind="getColSpan">
+            <a-form-item label="登录地址">
+              <a-input
+                allow-clear
+                v-model:value.trim="searchParams.ipaddr"
+                placeholder="请输入"
+                style="width: 100%"
+              />
+            </a-form-item>
+          </a-col>
+          <a-col v-bind="getColSpan">
+            <a-form-item label="用户名称">
+              <a-input
+                allow-clear
+                v-model:value.trim="searchParams.userName"
+                placeholder="请输入"
+                style="width: 100%"
+              />
+            </a-form-item>
+          </a-col>
+          <a-col v-bind="getColSpan">
+            <a-form-item>
+              <div>
+                <a-button :loading="loading" type="primary" @click="search">
+                  查询
+                </a-button>
+                <a-button :loading="loading" class="ml-1" @click="reset">
+                  重置
+                </a-button>
+              </div>
+            </a-form-item>
+          </a-col>
+        </a-row>
       </a-form>
     </a-card>
   </div>
-  <a-card size="small">
+  <a-card size="small" class="table-list">
     <div class="ub ub-ac top-opt w100">
       <div>
         <a-popconfirm

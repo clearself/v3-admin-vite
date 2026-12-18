@@ -130,7 +130,7 @@ export function getTableScroll(extraHeight?: number, id?: any) {
   //   //  默认底部分页64 + 边距10
   //   extraHeight = 74
   // }
-  extraHeight = extraHeight || 70
+  extraHeight = extraHeight || 45
   let tHeader = null
   if (id) {
     const tableDom = document.getElementById(id)

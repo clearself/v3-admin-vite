@@ -313,3 +313,46 @@
 .border-box {
   box-sizing: border-box;
 }
+
+// 解决a-table size=small 时 分页器按钮间距为0的问题
+.ant-pagination.ant-pagination-mini .ant-pagination-item,
+.ant-pagination.ant-pagination-mini .ant-pagination-prev,
+.ant-pagination.ant-pagination-mini .ant-pagination-next {
+  margin-inline-end: 6px;
+}
+.ant-table-wrapper .ant-table-pagination.ant-pagination {
+  margin: 10px 0;
+}
+
+.ant-card > .ant-card-body {
+  padding: 0px 12px;
+}
+.search-wrapper .ant-card > .ant-card-body {
+  padding: 0px;
+}
+.ant-card.table-list > .ant-card-body {
+  padding: 5px 12px 0;
+}
+.search-wrapper {
+  margin-bottom: 5px;
+  .ant-form-item {
+    margin: 5px 10px;
+  }
+}
+.search-wrapper .search-form-actions-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: calc(40px) !important; // 与标签宽度对齐，核心！
+}
+// 确保标签文字不会换行，保持对齐
+.search-wrapper .ant-form-item-label > label {
+  text-overflow: ellipsis;
+  white-space: wrap;
+}
+.search-wrapper .search-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
